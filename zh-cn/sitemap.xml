@@ -25,32 +25,6 @@
                 href="https://www.kuqilin.top/en/post/kan-ban-niang/"
                 />
   </url><url>
-    <loc>https://www.kuqilin.top/</loc>
-    <lastmod>2026-12-12T19:07:21+08:00</lastmod>
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-CN"
-                href="https://www.kuqilin.top/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="yue"
-                href="https://www.kuqilin.top/yue/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="zh-TW"
-                href="https://www.kuqilin.top/zh-tw/"
-                />
-    <xhtml:link
-                rel="alternate"
-                hreflang="en"
-                href="https://www.kuqilin.top/en/"
-                />
-  </url><url>
-    <loc>https://www.kuqilin.top/post/test1/</loc>
-    <lastmod>2026-12-12T19:07:21+08:00</lastmod>
-  </url><url>
     <loc>https://www.kuqilin.top/post/shi-jia-xue-sheng-jue-sai-yan-jiang-gao/</loc>
     <lastmod>2026-12-07T07:40:00+08:00</lastmod>
   </url><url>
@@ -75,6 +49,29 @@
                 rel="alternate"
                 hreflang="en"
                 href="https://www.kuqilin.top/en/categories/"
+                />
+  </url><url>
+    <loc>https://www.kuqilin.top/</loc>
+    <lastmod>2026-12-07T07:40:00+08:00</lastmod>
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-CN"
+                href="https://www.kuqilin.top/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="yue"
+                href="https://www.kuqilin.top/yue/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="zh-TW"
+                href="https://www.kuqilin.top/zh-tw/"
+                />
+    <xhtml:link
+                rel="alternate"
+                hreflang="en"
+                href="https://www.kuqilin.top/en/"
                 />
   </url><url>
     <loc>https://www.kuqilin.top/tags/</loc>
