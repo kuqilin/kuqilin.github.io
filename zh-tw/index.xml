@@ -12,12 +12,884 @@
     
     <copyright>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</copyright>
     
-    <lastBuildDate>Sat, 26 Sep 2026 14:12:45 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:00:41 +0800</lastBuildDate>
     
     
     <atom:link href="https://www.kuqilin.top/zh-tw/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+      
+    
+
+    <item>
+      <title>自用终端美化</title>
+      <link>https://www.kuqilin.top/zh-tw/post/zi-yong-zhong-duan-mei-hua/</link>
+      <pubDate>Sat, 19 Dec 2026 12:00:41 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/zi-yong-zhong-duan-mei-hua/</guid>
+      <description>
+        <![CDATA[<h1>自用终端美化</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <h2 id="安装并配置-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%ae-zsh"></a>
+安装并配置 zsh
+</h2><p>这里只介绍我用过的系统的安装方法</p>
+<h3 id="安装-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85-zsh"></a>
+安装 zsh
+</h3><ul>
+<li>Debian 系：</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt update <span class="o">&amp;&amp;</span> sudo apt install zsh -y
+</span></span></code></pre></div><ul>
+<li>Arch 系：</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo pacman -S zsh
+</span></span></code></pre></div><p>或者（如果有<code>yay</code>）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">yay -S zsh
+</span></span></code></pre></div><h3 id="配置-zsh">
+<a class="header-anchor" href="#%e9%85%8d%e7%bd%ae-zsh"></a>
+配置 zsh
+</h3><p>安装完成后，切换当前的 shell 为<code>zsh</code><br>
+首先使用</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat /etc/shells
+</span></span></code></pre></div><p>查看可用的终端，输出类似这样</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">% cat /etc/shells
+</span></span><span class="line"><span class="cl"><span class="c1"># /etc/shells: valid login shells</span>
+</span></span><span class="line"><span class="cl">/bin/sh
+</span></span><span class="line"><span class="cl">/usr/bin/sh
+</span></span><span class="line"><span class="cl">/bin/bash
+</span></span><span class="line"><span class="cl">/usr/bin/bash
+</span></span><span class="line"><span class="cl">/bin/rbash
+</span></span><span class="line"><span class="cl">/usr/bin/rbash
+</span></span><span class="line"><span class="cl">/usr/bin/dash
+</span></span><span class="line"><span class="cl">/usr/bin/tmux
+</span></span><span class="line"><span class="cl">/bin/zsh
+</span></span><span class="line"><span class="cl">/usr/bin/zsh
+</span></span></code></pre></div><p>最后面的<code>/bin/zsh</code>就是我们刚才安装的，接下来切换当前的 shell 到 zsh，使用</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chsh -s /bin/zsh
+</span></span></code></pre></div><p>把默认 shell 设为 zsh，接下来会让你输入密码，完成后默认的 shell 就是 zsh 了，需要重新打开一个终端。</p>
+<p>第一次打开 zsh 会进入配置界面，如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">This is the Z Shell configuration function for new users,
+</span></span><span class="line"><span class="cl">zsh-newuser-install.
+</span></span><span class="line"><span class="cl">You are seeing this message because you have no zsh startup files
+</span></span><span class="line"><span class="cl">(the files .zshenv, .zprofile, .zshrc, .zlogin in the directory
+</span></span><span class="line"><span class="cl">~).  This function can help you with a few settings that should
+</span></span><span class="line"><span class="cl">make your use of the shell easier.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">You can:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(q)  Quit and do nothing.  The function will be run again next time.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(0)  Exit, creating the file ~/.zshrc containing just a comment.
+</span></span><span class="line"><span class="cl">     That will prevent this function being run again.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(1)  Continue to the main menu.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(2)  Populate your ~/.zshrc with the configuration recommended
+</span></span><span class="line"><span class="cl">     by the system administrator and exit (you will need to edit
+</span></span><span class="line"><span class="cl">     the file by hand, if so desired).
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">--- Type one of the keys in parentheses ---
+</span></span></code></pre></div><p>按下<code>2</code>使用流行配置，先用着，毕竟等会配置 Oh My Zsh 会覆盖这个配置。</p>
+<h2 id="安装-oh-my-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85-oh-my-zsh"></a>
+安装 Oh My Zsh
+</h2><ul>
+<li>使用<code>curl</code>安装</li>
+<li>
+<ul>
+<li>GitHub</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><ul>
+<li>
+<ul>
+<li>Gitee（国内镜像）</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><ul>
+<li>使用<code>wget</code>安装</li>
+<li>
+<ul>
+<li>GitHub</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><ul>
+<li>
+<ul>
+<li>Gitee（国内镜像）</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget -O- https://gitee.com/pocmon/mirrors/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div>
+  <blockquote class="alert-blockquote important">
+    <p class="alert-heading">
+      Important
+    </p>
+    <p><p>安装需要有 git，如没有，请自行安装。</p></p>
+  </blockquote>
+
+<p>安装过程如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">% sh -c &#34;$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/  
+</span></span><span class="line"><span class="cl">install.sh)&#34;  
+</span></span><span class="line"><span class="cl">Cloning Oh My Zsh...  
+</span></span><span class="line"><span class="cl">remote: Enumerating objects: 2528, done.  
+</span></span><span class="line"><span class="cl">remote: Counting objects: 100% (2528/2528), done.  
+</span></span><span class="line"><span class="cl">remote: Compressing objects: 100% (2242/2242), done.  
+</span></span><span class="line"><span class="cl">remote: Total 2528 (delta 598), reused 1976 (delta 233), pack-reused 0 (from 0)  
+</span></span><span class="line"><span class="cl">Receiving objects: 100% (2528/2528), 3.76 MiB | 1.95 MiB/s, done.  
+</span></span><span class="line"><span class="cl">Resolving deltas: 100% (598/598), done.  
+</span></span><span class="line"><span class="cl">From https://github.com/ohmyzsh/ohmyzsh  
+</span></span><span class="line"><span class="cl">* [new branch]      add-docker-compose-config       -&gt; origin/add-docker-compose-config  
+</span></span><span class="line"><span class="cl">* [new branch]      bugfix/rr-12650-colorize-cless-formatter -&gt; origin/bugfix/rr-12650-colorize-cless-formatter  
+</span></span><span class="line"><span class="cl">* [new branch]      bugfix/rr-13537-aws-profiles-bare-sections -&gt; origin/bugfix/rr-13537-aws-profiles-bare-sections  
+</span></span><span class="line"><span class="cl">* [new branch]      copilot/docker-plugin-load-fix  -&gt; origin/copilot/docker-plugin-load-fix  
+</span></span><span class="line"><span class="cl">* [new branch]      copilot/fix-per-directory-history-regression -&gt; origin/copilot/fix-per-directory-history-regression  
+</span></span><span class="line"><span class="cl">* [new branch]      copilot/research-omz-builtin-function -&gt; origin/copilot/research-omz-builtin-function  
+</span></span><span class="line"><span class="cl">* [new branch]      feat/theme-browser-local        -&gt; origin/feat/theme-browser-local  
+</span></span><span class="line"><span class="cl">* [new branch]      fix/installer-backup-history    -&gt; origin/fix/installer-backup-history  
+</span></span><span class="line"><span class="cl">* [new branch]      fix/keypad-application-mode     -&gt; origin/fix/keypad-application-mode  
+</span></span><span class="line"><span class="cl">* [new branch]      master                          -&gt; origin/master  
+</span></span><span class="line"><span class="cl">* [new branch]      task/rr-14045-omz-plugin-create -&gt; origin/task/rr-14045-omz-plugin-create  
+</span></span><span class="line"><span class="cl">* [new branch]      task/rr-animated-update-banner  -&gt; origin/task/rr-animated-update-banner  
+</span></span><span class="line"><span class="cl">branch &#39;master&#39; set up to track &#39;origin/master&#39;.  
+</span></span><span class="line"><span class="cl">Already on &#39;master&#39;  
+</span></span><span class="line"><span class="cl">/home/orangepi  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">Looking for an existing zsh config...  
+</span></span><span class="line"><span class="cl">Found /home/orangepi/.zshrc.  
+</span></span><span class="line"><span class="cl">The existing .zshrc will be backed up to .zshrc.pre-oh-my-zsh if overwritten.  
+</span></span><span class="line"><span class="cl">Make sure your .zshrc contains the following minimal configuration if you choose not to overwrite it:  
+</span></span><span class="line"><span class="cl">----------------------------------------  
+</span></span><span class="line"><span class="cl">export ZSH=&#34;$HOME/.oh-my-zsh&#34;  
+</span></span><span class="line"><span class="cl">ZSH_THEME=&#34;robbyrussell&#34;  
+</span></span><span class="line"><span class="cl">plugins=(git)  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">source $ZSH/oh-my-zsh.sh  
+</span></span><span class="line"><span class="cl">----------------------------------------  
+</span></span><span class="line"><span class="cl">Do you want to overwrite it with the Oh My Zsh template? [Y/n]↩︎
+</span></span></code></pre></div><p>此处键入回车让 Oh My Zsh 覆盖你的 zsh 配置，接着，会让你将<code>zsh</code>设置为默认 shell，回车后输入密码即可，如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">······
+</span></span><span class="line"><span class="cl">Do you want to overwrite it with the Oh My Zsh template? <span class="o">[</span>Y/n<span class="o">]</span>↩︎
+</span></span><span class="line"><span class="cl">Backing up to /home/orangepi/.zshrc.pre-oh-my-zsh  
+</span></span><span class="line"><span class="cl">Using the Oh My Zsh template file and adding it to /home/orangepi/.zshrc.  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">Time to change your default shell to zsh:  
+</span></span><span class="line"><span class="cl">Do you want to change your default shell to zsh? <span class="o">[</span>Y/n<span class="o">]</span>↩︎
+</span></span><span class="line"><span class="cl"><span class="o">[</span>sudo<span class="o">]</span> Password <span class="k">for</span> orangepi: ********
+</span></span></code></pre></div><p>随后，便安装成功了，如下：
+<img src="https://image.kuqilin.eu.org/2026/zi-yong-zhong-duan-mei-hua/2026-12-19_14-59-07.png" 
+     alt="oh-my-zsh" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></p>
+<h2 id="安装主题">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e4%b8%bb%e9%a2%98"></a>
+安装主题
+</h2><p>我一直用的主题是 Powerlevel10k，因此这里也只介绍这个主题的安装，其他主题可以自行搜索。</p>
+<h3 id="下载-p10k">
+<a class="header-anchor" href="#%e4%b8%8b%e8%bd%bd-p10k"></a>
+下载 p10k
+</h3><p>这个主题的下载需要用<code>git</code>把主题克隆到 Oh My Zsh 的主题目录，一般是<code>~/.oh-my-zsh/custom/themes/</code>，方式如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://github.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
+</span></span></code></pre></div><p>国内也可以用 Gitee 的镜像进行下载，如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://gitee.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
+</span></span></code></pre></div><h3 id="安装并配置-p10k">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%ae-p10k"></a>
+安装并配置 p10k
+</h3><p>然后，编辑<code>.zshrc</code>文件，设置主题为<code>p10k</code>。因为安装完 Oh My Zsh 后默认主题为<code>robbyrussell</code>，因此，需要找到下面这一行：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;robbyrussell&#34;</span>
+</span></span></code></pre></div><p>将其改成：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;powerlevel10k/powerlevel10k&#34;</span>
+</span></span></code></pre></div><p>然后，在终端执行<code>source .zshrc</code>以应用主题。
+接下来，会进入 p10k 的配置页面，为了更好的体验，终端字体请使用带有<code>NF</code>的<code>Nerd Font</code>，比如我所使用的是微软的<code>Cascadia Mono NF</code>，或者也可以去下载其他字体，比如<code>Maple Mono NF</code>等。</p>
+<h3 id="其他">
+<a class="header-anchor" href="#%e5%85%b6%e4%bb%96"></a>
+其他
+</h3><p>什么？想要重新配置 p10k 的主题？简单，终端键入</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">p10k configure
+</span></span></code></pre></div><p>即可。</p>
+<h2 id="安装插件">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e6%8f%92%e4%bb%b6"></a>
+安装插件
+</h2><p>以下推荐几个好用插件：</p>
+<h3 id="zsh-autosuggestions">
+<a class="header-anchor" href="#zsh-autosuggestions"></a>
+zsh-autosuggestions
+</h3><p>zsh-autosuggestions 可以在你输入命令时，自动推测你可能需要输入的命令，此时按下上箭头即可采用，不断按上还能一直找以你输入的内容开头的你是用过的命令。效果如下：
+<img src="https://image.kuqilin.eu.org/2026/zi-yong-zhong-duan-mei-hua/2026-12-19_15-41-13.gif" 
+     alt="zsh-autosuggestions" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" />
+安装如下，把插件克隆到<code>~/.oh-my-zsh/custom/plugins/</code>下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-autosuggestions <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-autosuggestions --depth<span class="o">=</span><span class="m">1</span>
+</span></span></code></pre></div><p>然后把插件加入<code>.zshrc</code>中，找到这一行：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>git<span class="o">)</span>
+</span></span></code></pre></div><p>在<code>git</code>后面加上<code>zsh-autosuggestions</code>，如下（为了美观，也可以分行）：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
+</span></span><span class="line"><span class="cl">    git
+</span></span><span class="line"><span class="cl">    zsh-autosuggestions
+</span></span><span class="line"><span class="cl"><span class="o">)</span>
+</span></span></code></pre></div><h3 id="zsh-syntax-highlighting">
+<a class="header-anchor" href="#zsh-syntax-highlighting"></a>
+zsh-syntax-highlighting
+</h3><p>这是一个语法校验高亮插件，帮助判断输入的命令是否正确。安装方式同上：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-syntax-highlighting.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-syntax-highlighting --depth<span class="o">=</span><span class="m">1</span>
+</span></span></code></pre></div><p>然后，修改<code>,zshrc</code>：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
+</span></span><span class="line"><span class="cl">    git
+</span></span><span class="line"><span class="cl">    zsh-autosuggestions
+</span></span><span class="line"><span class="cl">    zsh-syntax-highlighting
+</span></span><span class="line"><span class="cl"><span class="o">)</span>
+</span></span></code></pre></div><h3 id="git">
+<a class="header-anchor" href="#git"></a>
+git
+</h3><p>最后，附上 git 插件提供的别名（来源：<a href="https://www.cnblogs.com/tidus5/p/17201577.html">zsh 下oh-my-zsh git 插件的git 别名记录</a>）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1">#</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Aliases</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># (sorted alphabetically)</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">g</span><span class="o">=</span><span class="s1">&#39;git&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ga</span><span class="o">=</span><span class="s1">&#39;git add&#39;</span>				<span class="c1">#添加暂存</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gaa</span><span class="o">=</span><span class="s1">&#39;git add --all&#39;</span>			<span class="c1">#添加所有文件到暂存区</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gapa</span><span class="o">=</span><span class="s1">&#39;git add --patch&#39;</span>			<span class="c1">#添加代码块到暂存区</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gau</span><span class="o">=</span><span class="s1">&#39;git add --update&#39;</span>			<span class="c1">#添加已追踪的文件（修改，删除）到暂存区</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gav</span><span class="o">=</span><span class="s1">&#39;git add --verbose&#39;</span>			<span class="c1">#详细模式</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gap</span><span class="o">=</span><span class="s1">&#39;git apply&#39;</span>				<span class="c1">#应用补丁文件</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gapt</span><span class="o">=</span><span class="s1">&#39;git apply --3way&#39;</span>			<span class="c1">#应用补丁文件（三方合并）</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gb</span><span class="o">=</span><span class="s1">&#39;git branch&#39;</span>				<span class="c1">#查看本地所有分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gba</span><span class="o">=</span><span class="s1">&#39;git branch -a&#39;</span>			<span class="c1">#查看所有的分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbd</span><span class="o">=</span><span class="s1">&#39;git branch -d&#39;</span>			<span class="c1">#删除分支</span>
+</span></span><span class="line"><span class="cl">						<span class="c1">#删除除了 master和develop的其他所有分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbda</span><span class="o">=</span><span class="s1">&#39;git branch --no-color --merged | command grep -vE &#34;^([+*]|\s*($(git_main_branch)|$(git_develop_branch))\s*$)&#34; | command xargs git branch -d 2&gt;/dev/null&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbD</span><span class="o">=</span><span class="s1">&#39;git branch -D&#39;</span>			<span class="c1">#强制删除分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbl</span><span class="o">=</span><span class="s1">&#39;git blame -b -w&#39;</span>			<span class="c1">#查看各行提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbnm</span><span class="o">=</span><span class="s1">&#39;git branch --no-merged&#39;</span>		<span class="c1">#查看所有未合并的分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbr</span><span class="o">=</span><span class="s1">&#39;git branch --remote&#39;</span>			<span class="c1">#查看远程分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbs</span><span class="o">=</span><span class="s1">&#39;git bisect&#39;</span>				<span class="c1">#git二分查错</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbsb</span><span class="o">=</span><span class="s1">&#39;git bisect bad&#39;</span>			<span class="c1">#定位错误提交，标记错误</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbsg</span><span class="o">=</span><span class="s1">&#39;git bisect good&#39;</span>			<span class="c1">#定位错误提交，标记正确</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbsr</span><span class="o">=</span><span class="s1">&#39;git bisect reset&#39;</span>			<span class="c1">#退出查错</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbss</span><span class="o">=</span><span class="s1">&#39;git bisect start&#39;</span>			<span class="c1">#开始查错</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gc</span><span class="o">=</span><span class="s1">&#39;git commit -v&#39;</span>			<span class="c1">#提交（显示详情）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gc!<span class="o">=</span><span class="s1">&#39;git commit -v --amend&#39;</span>		<span class="c1">#修改提交记录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gcn!<span class="o">=</span><span class="s1">&#39;git commit -v --no-edit --amend&#39;</span>	<span class="c1">#修改文件内容并合并到上一次的commit变更当中</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gca</span><span class="o">=</span><span class="s1">&#39;git commit -v -a&#39;</span>			<span class="c1">#提交所有修改和删除的文件（不包含新文件）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gca!<span class="o">=</span><span class="s1">&#39;git commit -v -a --amend&#39;</span>		<span class="c1">#全提交，并修改提交记录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gcan!<span class="o">=</span><span class="s1">&#39;git commit -v -a --no-edit --amend&#39;</span>	<span class="c1">#全提交，并合到上次commit中</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gcans!<span class="o">=</span><span class="s1">&#39;git commit -v -a -s --no-edit --amend&#39;</span>	<span class="c1">#全提交，加上作者签名，并合到上次commit中</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcam</span><span class="o">=</span><span class="s1">&#39;git commit -a -m&#39;</span>			<span class="c1">#全提交，写提交log</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcsm</span><span class="o">=</span><span class="s1">&#39;git commit -s -m&#39;</span>			<span class="c1">#提交，加作者签名，写提交log</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcas</span><span class="o">=</span><span class="s1">&#39;git commit -a -s&#39;</span>			<span class="c1">#全提交，加作者签名</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcasm</span><span class="o">=</span><span class="s1">&#39;git commit -a -s -m&#39;</span>		<span class="c1">#全提交，加作者签名，写提交log</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcb</span><span class="o">=</span><span class="s1">&#39;git checkout -b&#39;</span>				<span class="c1">#创建并切换分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcf</span><span class="o">=</span><span class="s1">&#39;git config --list&#39;</span>			<span class="c1">#显示git设置</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> gccd<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nb">command</span> git clone --recurse-submodules <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> -d <span class="s2">&#34;</span><span class="nv">$_</span><span class="s2">&#34;</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">cd</span> <span class="s2">&#34;</span><span class="nv">$_</span><span class="s2">&#34;</span> <span class="o">||</span> <span class="nb">cd</span> <span class="s2">&#34;</span><span class="si">${${</span><span class="nv">_</span><span class="p">:</span><span class="nv">t</span><span class="si">}</span><span class="p">%.git</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">gccd</span><span class="o">=</span>git-clone
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcl</span><span class="o">=</span><span class="s1">&#39;git clone --recurse-submodules&#39;</span>		<span class="c1">#克隆，并包含克隆子模块</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gclean</span><span class="o">=</span><span class="s1">&#39;git clean -id&#39;</span>				<span class="c1">#询问并清除未跟踪的文件</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpristine</span><span class="o">=</span><span class="s1">&#39;git reset --hard &amp;&amp; git clean -dffx&#39;</span>	<span class="c1">#重置并清理整个目录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcm</span><span class="o">=</span><span class="s1">&#39;git checkout $(git_main_branch)&#39;</span>		<span class="c1">#切换到master</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcd</span><span class="o">=</span><span class="s1">&#39;git checkout $(git_develop_branch)&#39;</span>		<span class="c1">#切换到develop</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcmsg</span><span class="o">=</span><span class="s1">&#39;git commit -m&#39;</span>				<span class="c1">#提交日志</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gco</span><span class="o">=</span><span class="s1">&#39;git checkout&#39;</span>				<span class="c1">#检出</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcor</span><span class="o">=</span><span class="s1">&#39;git checkout --recurse-submodules&#39;</span>		<span class="c1">#检出，包含子模块</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcount</span><span class="o">=</span><span class="s1">&#39;git shortlog -sn&#39;</span>				<span class="c1">#显示提交次数</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcp</span><span class="o">=</span><span class="s1">&#39;git cherry-pick&#39;</span>				<span class="c1">#摘取提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcpa</span><span class="o">=</span><span class="s1">&#39;git cherry-pick --abort&#39;</span>			<span class="c1">#放弃摘取</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcpc</span><span class="o">=</span><span class="s1">&#39;git cherry-pick --continue&#39;</span>			<span class="c1">#继续摘取</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcs</span><span class="o">=</span><span class="s1">&#39;git commit -S&#39;</span>				<span class="c1">#签名提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcss</span><span class="o">=</span><span class="s1">&#39;git commit -S -s&#39;</span>				<span class="c1">#签名+署名提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcssm</span><span class="o">=</span><span class="s1">&#39;git commit -S -s -m&#39;</span>			<span class="c1">#签名+署名，写log提交</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gd</span><span class="o">=</span><span class="s1">&#39;git diff&#39;</span>					<span class="c1">#显示暂存区和工作区的差异</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdca</span><span class="o">=</span><span class="s1">&#39;git diff --cached&#39;</span>				<span class="c1">#显示暂存区和上一次提交(commit)的差异:</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdcw</span><span class="o">=</span><span class="s1">&#39;git diff --cached --word-diff&#39;</span>		<span class="c1">#显示暂存区和上一次提交(commit)的差异:词语差异</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdct</span><span class="o">=</span><span class="s1">&#39;git describe --tags $(git rev-list --tags --max-count=1)&#39;</span>	<span class="c1">#显示最近的tag标签</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gds</span><span class="o">=</span><span class="s1">&#39;git diff --staged&#39;</span>				<span class="c1">#显示暂存区和上一次提交(commit)的差异:</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdt</span><span class="o">=</span><span class="s1">&#39;git diff-tree --no-commit-id --name-only -r&#39;</span>		<span class="c1">#比较两个树对象</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdup</span><span class="o">=</span><span class="s1">&#39;git diff @{upstream}&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdw</span><span class="o">=</span><span class="s1">&#39;git diff --word-diff&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> gdnolock<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  git diff <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span> <span class="s2">&#34;:(exclude)package-lock.json&#34;</span> <span class="s2">&#34;:(exclude)*.lock&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">gdnolock</span><span class="o">=</span>git-diff
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> gdv<span class="o">()</span> <span class="o">{</span> git diff -w <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span> <span class="p">|</span> view - <span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">gdv</span><span class="o">=</span>git-diff
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gf</span><span class="o">=</span><span class="s1">&#39;git fetch&#39;</span>					<span class="c1">#git拉取</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># --jobs=&lt;n&gt; was added in git 2.8</span>
+</span></span><span class="line"><span class="cl">is-at-least 2.8 <span class="s2">&#34;</span><span class="nv">$git_version</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">alias</span> <span class="nv">gfa</span><span class="o">=</span><span class="s1">&#39;git fetch --all --prune --jobs=10&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">||</span> <span class="nb">alias</span> <span class="nv">gfa</span><span class="o">=</span><span class="s1">&#39;git fetch --all --prune&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gfo</span><span class="o">=</span><span class="s1">&#39;git fetch origin&#39;</span>				<span class="c1">#git拉取源头</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gfg</span><span class="o">=</span><span class="s1">&#39;git ls-files | grep&#39;</span>				<span class="c1">#搜索暂存区的文件</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gg</span><span class="o">=</span><span class="s1">&#39;git gui citool&#39;</span>				<span class="c1">#打开gui进行提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gga</span><span class="o">=</span><span class="s1">&#39;git gui citool --amend&#39;</span>			<span class="c1">#打开gui修改上次提交</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggf<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  git push --force origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggf</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggfl<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  git push --force-with-lease origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggfl</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggl<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    git pull origin <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> <span class="o">==</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">    git pull origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggl</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggp<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    git push origin <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> <span class="o">==</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">    git push origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggp</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggpnp<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> <span class="o">==</span> <span class="m">0</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    ggl <span class="o">&amp;&amp;</span> ggp
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    ggl <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span> <span class="o">&amp;&amp;</span> ggp <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggpnp</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggu<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  git pull --rebase origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggu</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggpur</span><span class="o">=</span><span class="s1">&#39;ggu&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggpull</span><span class="o">=</span><span class="s1">&#39;git pull origin &#34;$(git_current_branch)&#34;&#39;</span>			<span class="c1">#拉取当前分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggpush</span><span class="o">=</span><span class="s1">&#39;git push origin &#34;$(git_current_branch)&#34;&#39;</span>			<span class="c1">#推送当前分支</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggsup</span><span class="o">=</span><span class="s1">&#39;git branch --set-upstream-to=origin/$(git_current_branch)&#39;</span>	<span class="c1">#设置远端分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpsup</span><span class="o">=</span><span class="s1">&#39;git push --set-upstream origin $(git_current_branch)&#39;</span>	<span class="c1">#推送到远端分支</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ghh</span><span class="o">=</span><span class="s1">&#39;git help&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gignore</span><span class="o">=</span><span class="s1">&#39;git update-index --assume-unchanged&#39;</span>			<span class="c1">#本地修改不提交到远程仓库</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gignored</span><span class="o">=</span><span class="s1">&#39;git ls-files -v | grep &#34;^[[:lower:]]&#34;&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> git-svn-dcommit-push<span class="o">=</span><span class="s1">&#39;git svn dcommit &amp;&amp; git push github $(git_main_branch):svntrunk&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gk</span><span class="o">=</span><span class="s1">&#39;\gitk --all --branches &amp;!&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gke</span><span class="o">=</span><span class="s1">&#39;\gitk --all $(git log -g --pretty=%h) &amp;!&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gl</span><span class="o">=</span><span class="s1">&#39;git pull&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glg</span><span class="o">=</span><span class="s1">&#39;git log --stat&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgp</span><span class="o">=</span><span class="s1">&#39;git log --stat -p&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgg</span><span class="o">=</span><span class="s1">&#39;git log --graph&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgga</span><span class="o">=</span><span class="s1">&#39;git log --graph --decorate --all&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgm</span><span class="o">=</span><span class="s1">&#39;git log --graph --max-count=10&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glo</span><span class="o">=</span><span class="s1">&#39;git log --oneline --decorate&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glol</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)&lt;%an&gt;%Creset&#39;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glols</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)&lt;%an&gt;%Creset&#39; --stat&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glod</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)&lt;%an&gt;%Creset&#39;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glods</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)&lt;%an&gt;%Creset&#39; --date=short&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glola</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)&lt;%an&gt;%Creset&#39; --all&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glog</span><span class="o">=</span><span class="s1">&#39;git log --oneline --decorate --graph&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gloga</span><span class="o">=</span><span class="s1">&#39;git log --oneline --decorate --graph --all&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glp</span><span class="o">=</span><span class="s2">&#34;_git_log_prettily&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gm</span><span class="o">=</span><span class="s1">&#39;git merge&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmom</span><span class="o">=</span><span class="s1">&#39;git merge origin/$(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmtl</span><span class="o">=</span><span class="s1">&#39;git mergetool --no-prompt&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmtlvim</span><span class="o">=</span><span class="s1">&#39;git mergetool --no-prompt --tool=vimdiff&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmum</span><span class="o">=</span><span class="s1">&#39;git merge upstream/$(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gma</span><span class="o">=</span><span class="s1">&#39;git merge --abort&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gp</span><span class="o">=</span><span class="s1">&#39;git push&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpd</span><span class="o">=</span><span class="s1">&#39;git push --dry-run&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpf</span><span class="o">=</span><span class="s1">&#39;git push --force-with-lease&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gpf!<span class="o">=</span><span class="s1">&#39;git push --force&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpoat</span><span class="o">=</span><span class="s1">&#39;git push origin --all &amp;&amp; git push origin --tags&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpr</span><span class="o">=</span><span class="s1">&#39;git pull --rebase&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpu</span><span class="o">=</span><span class="s1">&#39;git push upstream&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpv</span><span class="o">=</span><span class="s1">&#39;git push -v&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gr</span><span class="o">=</span><span class="s1">&#39;git remote&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gra</span><span class="o">=</span><span class="s1">&#39;git remote add&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grb</span><span class="o">=</span><span class="s1">&#39;git rebase&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grba</span><span class="o">=</span><span class="s1">&#39;git rebase --abort&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbc</span><span class="o">=</span><span class="s1">&#39;git rebase --continue&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbd</span><span class="o">=</span><span class="s1">&#39;git rebase $(git_develop_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbi</span><span class="o">=</span><span class="s1">&#39;git rebase -i&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbm</span><span class="o">=</span><span class="s1">&#39;git rebase $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbom</span><span class="o">=</span><span class="s1">&#39;git rebase origin/$(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbo</span><span class="o">=</span><span class="s1">&#39;git rebase --onto&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbs</span><span class="o">=</span><span class="s1">&#39;git rebase --skip&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grev</span><span class="o">=</span><span class="s1">&#39;git revert&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grh</span><span class="o">=</span><span class="s1">&#39;git reset&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grhh</span><span class="o">=</span><span class="s1">&#39;git reset --hard&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">groh</span><span class="o">=</span><span class="s1">&#39;git reset origin/$(git_current_branch) --hard&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grm</span><span class="o">=</span><span class="s1">&#39;git rm&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grmc</span><span class="o">=</span><span class="s1">&#39;git rm --cached&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grmv</span><span class="o">=</span><span class="s1">&#39;git remote rename&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grrm</span><span class="o">=</span><span class="s1">&#39;git remote remove&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grs</span><span class="o">=</span><span class="s1">&#39;git restore&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grset</span><span class="o">=</span><span class="s1">&#39;git remote set-url&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grss</span><span class="o">=</span><span class="s1">&#39;git restore --source&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grst</span><span class="o">=</span><span class="s1">&#39;git restore --staged&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grt</span><span class="o">=</span><span class="s1">&#39;cd &#34;$(git rev-parse --show-toplevel || echo .)&#34;&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gru</span><span class="o">=</span><span class="s1">&#39;git reset --&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grup</span><span class="o">=</span><span class="s1">&#39;git remote update&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grv</span><span class="o">=</span><span class="s1">&#39;git remote -v&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsb</span><span class="o">=</span><span class="s1">&#39;git status -sb&#39;</span>			<span class="c1">#查看当前状态（简略模式，显示分支）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsd</span><span class="o">=</span><span class="s1">&#39;git svn dcommit&#39;</span>			<span class="c1">#git-svn提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsh</span><span class="o">=</span><span class="s1">&#39;git show&#39;</span>				<span class="c1">#显示各种类型的git对象</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsi</span><span class="o">=</span><span class="s1">&#39;git submodule init&#39;</span>		<span class="c1">#初始化子模块</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsps</span><span class="o">=</span><span class="s1">&#39;git show --pretty=short --show-signature&#39;</span>		<span class="c1">#显示对象（简略美化，显示签名）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsr</span><span class="o">=</span><span class="s1">&#39;git svn rebase&#39;</span>			<span class="c1">#git-svn更新（几乎等效于”svn update”）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gss</span><span class="o">=</span><span class="s1">&#39;git status -s&#39;</span>			<span class="c1">#查看当前状态（简略模式）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gst</span><span class="o">=</span><span class="s1">&#39;git status&#39;</span>				<span class="c1">#查看当前状态</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># use the default stash push on git 2.13 and newer</span>
+</span></span><span class="line"><span class="cl">is-at-least 2.13 <span class="s2">&#34;</span><span class="nv">$git_version</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">alias</span> <span class="nv">gsta</span><span class="o">=</span><span class="s1">&#39;git stash push&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">||</span> <span class="nb">alias</span> <span class="nv">gsta</span><span class="o">=</span><span class="s1">&#39;git stash save&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstaa</span><span class="o">=</span><span class="s1">&#39;git stash apply&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstc</span><span class="o">=</span><span class="s1">&#39;git stash clear&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstd</span><span class="o">=</span><span class="s1">&#39;git stash drop&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstl</span><span class="o">=</span><span class="s1">&#39;git stash list&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstp</span><span class="o">=</span><span class="s1">&#39;git stash pop&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsts</span><span class="o">=</span><span class="s1">&#39;git stash show --text&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstu</span><span class="o">=</span><span class="s1">&#39;gsta --include-untracked&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstall</span><span class="o">=</span><span class="s1">&#39;git stash --all&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsu</span><span class="o">=</span><span class="s1">&#39;git submodule update&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsw</span><span class="o">=</span><span class="s1">&#39;git switch&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gswc</span><span class="o">=</span><span class="s1">&#39;git switch -c&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gswm</span><span class="o">=</span><span class="s1">&#39;git switch $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gswd</span><span class="o">=</span><span class="s1">&#39;git switch $(git_develop_branch)&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gts</span><span class="o">=</span><span class="s1">&#39;git tag -s&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gtv</span><span class="o">=</span><span class="s1">&#39;git tag | sort -V&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gtl</span><span class="o">=</span><span class="s1">&#39;gtl(){ git tag --sort=-v:refname -n -l &#34;${1}*&#34; }; noglob gtl&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gunignore</span><span class="o">=</span><span class="s1">&#39;git update-index --no-assume-unchanged&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gunwip</span><span class="o">=</span><span class="s1">&#39;git log -n 1 | grep -q -c &#34;\-\-wip\-\-&#34; &amp;&amp; git reset HEAD~1&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gup</span><span class="o">=</span><span class="s1">&#39;git pull --rebase&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupv</span><span class="o">=</span><span class="s1">&#39;git pull --rebase -v&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupa</span><span class="o">=</span><span class="s1">&#39;git pull --rebase --autostash&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupav</span><span class="o">=</span><span class="s1">&#39;git pull --rebase --autostash -v&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupom</span><span class="o">=</span><span class="s1">&#39;git pull --rebase origin $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupomi</span><span class="o">=</span><span class="s1">&#39;git pull --rebase=interactive origin $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glum</span><span class="o">=</span><span class="s1">&#39;git pull upstream $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gwch</span><span class="o">=</span><span class="s1">&#39;git whatchanged -p --abbrev-commit --pretty=medium&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gwip</span><span class="o">=</span><span class="s1">&#39;git add -A; git rm $(git ls-files --deleted) 2&gt; /dev/null; git commit --no-verify --no-gpg-sign -m &#34;--wip-- [skip ci]&#34;&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gam</span><span class="o">=</span><span class="s1">&#39;git am&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gamc</span><span class="o">=</span><span class="s1">&#39;git am --continue&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gams</span><span class="o">=</span><span class="s1">&#39;git am --skip&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gama</span><span class="o">=</span><span class="s1">&#39;git am --abort&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gamscp</span><span class="o">=</span><span class="s1">&#39;git am --show-current-patch&#39;</span>
+</span></span></code></pre></div><h2 id="结语">
+<a class="header-anchor" href="#%e7%bb%93%e8%af%ad"></a>
+结语
+</h2><p>本文是我自用的 zsh 配置，参考文章如下：</p>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/441676276">zsh 安装与配置：9步打造高效命令行</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/35283688">Oh My Zsh, 『 安装 &amp; 配置 』</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/265525597">Oh My Zsh, 『 Powerlevel10k 安装 &amp; 配置 』</a></li>
+</ul>
+
+        
+        <hr><p>本文2026-12-19首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-12-19</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>记录</category><category>教程</category>
+      
+    </item>
+    
+      
+    
+
+    <item>
+      <title>“十佳学生”决赛演讲稿</title>
+      <link>https://www.kuqilin.top/zh-tw/post/shi-jia-xue-sheng-jue-sai-yan-jiang-gao/</link>
+      <pubDate>Mon, 07 Dec 2026 07:40:00 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/shi-jia-xue-sheng-jue-sai-yan-jiang-gao/</guid>
+      <description>
+        <![CDATA[<h1>“十佳学生”决赛演讲稿</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <p>尊敬的各位领导、老师，亲爱的同学们：</p>
+<p>大家早上好！我是<span class="spoiler">已脱敏处理</span><link rel="preload" as="style" href="/css/spoiler.min.2114e8f1feca8cfcd2c014ff74616d2253d3e314768484e18755f03c496fbb05.css" onload="this.onload=null;this.rel='stylesheet'" />。</p>
+<p>今天，我想用高中里的两段经历，谈谈我对 <strong>“热爱”</strong> 和 <strong>“纯粹”</strong> 的理解。</p>
+<p><em>有些热爱，并不是从一开始就知道自己能走多远</em>，而是在经历挫折之后，依然让人愿意继续前行。对我来说，这份热爱，来自编程。</p>
+<p>高中前两年，我花了不少时间学习编程，其中很大一部分都投入到了信息学竞赛中。<strong>每周将近一半的晚修时间，我都留给了算法的学习和一道道待解决的题目。</strong></p>
+<p>然而，面对不那么突出的竞赛成绩和自己付出的大量时间，我也曾经怀疑过自己，甚至想过放弃。那天晚上，从琼华楼机房走回到宿舍，我花走了将近十五分钟，想了很久。最终，我还是选择了继续坚持。<strong>因为每当我理清一道题的思路，真正理解一个曾经困住自己的算法时，我依然能感受到那份探索的乐趣。</strong> 正是这份热爱，让我不断坚持。</p>
+<p>两年过去，我并没有取得特别亮眼的竞赛成绩，但这段经历带给我的，并不只有竞赛本身。还有我逐渐养成的分析问题、解决问题的思考方式。<strong>这些思维方式也慢慢迁移到了文化课当中，让我能够更有条理地面对学习中的难题。</strong></p>
+<p>竞赛让我体会到了热爱，而制作学习工具的经历，则让我对 “纯粹” 有了更具体的理解。</p>
+<div class="gallery-wall" id="photoWall-69e40fecd"></div>
+<script>
+  (function() {
+    const imageUrls = JSON.parse("[\"https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/wen-yan-shi-ci.webp\",\"https://www.kuqilin.top/images/shi-jia-xue-sheng-jue-sai-yan-jiang/wang-wen-sheng-yi.webp\"]");
+    let images = [];
+    const wallId = '#photoWall-69e40fecd';
+    let resizeTimer;
+    let lastWidth = 0;
+    
+    function init() {
+      createInitialDOM();
+      loadImages();
+      const wall = _$(wallId);
+      if (wall && window.ResizeObserver) {
+        const observer = new ResizeObserver((entries) => {
+          const newWidth = entries[0].contentRect.width;
+          if (Math.abs(newWidth - lastWidth) > 1) {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(renderPhotoWall, 250);
+          }
+        });
+        observer.observe(wall);
+      } else {
+        window.addEventListener('resize', handleResize);
+      }
+    }
+    
+    function createInitialDOM() {
+      const wall = _$(wallId);
+      if (!wall || !imageUrls.length) return;
+      
+      wall.style.opacity = '0';
+      wall.style.pointerEvents = 'none';
+      
+      imageUrls.forEach((url) => {
+        images.push({
+          width: 800,
+          height: 600,
+          aspectRatio: 4/3,
+          url: url,
+          loaded: false
+        });
+      });
+      
+      renderPhotoWall();
+    }
+    
+    function loadImages() {
+      const loadPromises = imageUrls.map((url, index) => {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            if (images[index]) {
+              images[index].width = img.naturalWidth;
+              images[index].height = img.naturalHeight;
+              images[index].aspectRatio = img.naturalWidth / img.naturalHeight;
+              images[index].loaded = true;
+            }
+            resolve();
+          };
+          img.onerror = () => {
+            if (images[index]) {
+              images[index].loaded = true;
+            }
+            resolve();
+          };
+          img.src = url;
+        });
+      });
+      
+      Promise.all(loadPromises)
+        .then(() => {
+          const wall = _$(wallId);
+          if (wall) {
+            wall.style.opacity = '1';
+            wall.style.pointerEvents = 'auto';
+            wall.style.transition = 'opacity 0.3s ease';
+          }
+          renderPhotoWall();
+        })
+        .catch((error) => console.error("图片加载失败:", error));
+    }
+    
+    function renderPhotoWall() {
+      const wall = _$(wallId);
+      
+      if (!images.length || !wall) return;
+      
+      const screenWidth = wall.offsetWidth || window.innerWidth - 40;
+      lastWidth = screenWidth;
+      
+      wall.innerHTML = "";
+      const rowHeight = 200;
+      const gap = 10;
+      const maxPerRow = 4;
+      
+      let row = [];
+      let rowWidth = 0;
+      const rows = [];
+      
+      images.forEach((img) => {
+        const scaledWidth = rowHeight * img.aspectRatio;
+        
+        if (rowWidth + scaledWidth <= screenWidth && row.length < maxPerRow) {
+          row.push(img);
+          rowWidth += scaledWidth + gap;
+        } else {
+          if (row.length) rows.push(row);
+          row = [img];
+          rowWidth = scaledWidth + gap;
+        }
+      });
+      
+      if (row.length) rows.push(row);
+      
+      rows.forEach((row) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.style.cssText = `display: flex; gap: ${gap}px; width: 100%`;
+        
+        row.forEach((img) => {
+          const item = document.createElement("div");
+          item.className = "photo-item";
+          const flex = row.length === 1 ? '1' : img.aspectRatio;
+          item.style.cssText = `flex: ${flex}; height: ${rowHeight}px`;
+          
+          const imgEl = document.createElement("img");
+          imgEl.alt = "Gallery Image";
+          imgEl.style.cssText = "width: 100%; height: 100%; object-fit: cover";
+          imgEl.className = "lazyload";
+          imgEl.dataset.src = img.url;
+          imgEl.dataset.sizes = "auto";
+
+          const link = document.createElement("a");
+          link.href = img.url;
+          link.dataset.pswpWidth = img.width;
+          link.dataset.pswpHeight = img.height;
+          link.target = "_blank";
+          link.className = "article-gallery-item";
+          link.style.cssText = "width: 100%; height: 100%";
+          link.appendChild(imgEl);
+          
+          item.appendChild(link);
+          rowDiv.appendChild(item);
+        });
+        
+        wall.appendChild(rowDiv);
+      });
+    }
+    
+    function handleResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderPhotoWall, 250);
+    }
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script><link rel="preload" as="style" href="/css/gallery.min.94cd3998ffbf0abe50a0f8a9251c39f9df60899a02db59add20026d894f2d44f.css" onload="this.onload=null;this.rel='stylesheet'" />
+<p>暑假里，我把语文科组下发的三百多个容易望文生义的成语做成了小测，放到了网上；后来又把中、高考高频重点文言实词、虚词整理成一个题库，总共六千多条，也放到了网上。<strong>这件事没有人要求我，也没有人为此给我报酬。</strong> 我只是觉得，如果能把这些知识点，做成方便复习的工具，自己和同学都可能用得上。</p>
+<p>后来，也确实有同学拿去用了，也给我发来了评价和反馈。有说很有意思的，也有说很方便的，还有给我发来改进建议的。<strong>看到自己花费时间做的东西能够在别人的学习中派上用场，我很高兴。</strong> 我逐渐意识到，学习不只是掌握知识，也可以把知识整理好、分享出去，让更多人受益。</p>
+<div class="tabs" id="tab-tab_8cf097a3_2">
+		<ul class="nav-tabs"><li class="tab active"><a class="#tab_8cf097a3_2-1">朋友评价</a></li><li class="tab"><a class="#tab_8cf097a3_2-2">前公关部部长评价</a></li><li class="tab"><a class="#tab_8cf097a3_2-3">前组织部部长评价</a></li><div class="tab-indicator"></div></ul>
+		<div class="tab-content"><div class="tab-pane active" id="tab_8cf097a3_2-1"><img src="https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/dhx.webp" 
+     alt="dhx" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></div><div class="tab-pane" id="tab_8cf097a3_2-2"><img src="https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/wgh.webp" 
+     alt="wgh" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></div><div class="tab-pane" id="tab_8cf097a3_2-3"><img src="https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/fqy.webp" 
+     alt="fqy" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></div></div>
+	</div><link rel="preload" as="style" href="/css/tabs.min.3ae39a7a9cad94cb9182aebe0a73203631a4f0f9616ef514f4ec0154ccbce0a9.css" onload="this.onload=null;this.rel='stylesheet'" />
+<p><em>纯粹，并不是做的事情一定没有用，也不是不在乎结果</em>，而是有些事情，即使没有奖励和回报，我依然愿意花费时间去做，因为我觉得它本身就值得。</p>
+<p>回望这两段经历，我逐渐明白：<strong>热爱与纯粹有着不同的意义，却又彼此相连。</strong> 热爱让我在经历挫折后继续前行，纯粹让我在前行收获后愿意分享。</p>
+<p>作为一名高三学生，我知道自己还有许多不足，也还有很多值得探索的未知。未来，我会继续这份保持探索未知的热情，也希望把自己的所学、所思、所得分享给身边的人，<strong>在不断学习中成长，在帮助他人中实现自己的价值。</strong></p>
+<p>最后，我要感谢广雅提供的资源与平台，感谢老师和同学们的帮助，也感谢家人的支持。正是这些鼓励与陪伴，让我能够 <strong>“热爱抵岁月，纯粹见群星”</strong>。</p>
+<p>我的演讲完毕，谢谢大家！</p>
+
+        
+        <hr><p>本文2026-12-07首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-12-07</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>记录</category>
+      
+    </item>
+    
+      
+    
+
+    <item>
+      <title>高中生排版指北</title>
+      <link>https://www.kuqilin.top/zh-tw/post/gao-zhong-sheng-pai-ban-zhi-bei/</link>
+      <pubDate>Sat, 05 Dec 2026 23:09:36 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/gao-zhong-sheng-pai-ban-zhi-bei/</guid>
+      <description>
+        <![CDATA[<h1>高中生排版指北</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <h2 id="-1-写在前面">
+<a class="header-anchor" href="#-1-%e5%86%99%e5%9c%a8%e5%89%8d%e9%9d%a2"></a>
+-1. 写在前面
+</h2><p>这一年来看到不少文章：有的是同学的数学建模论文，有的是朋友的随笔。但是不少内容让人看着多少有些不舒服</p>
+<p>究其原因，很大一部分是文章的排版不太对劲。这么一想，才觉如今不少人对排版没什么概念。对于高中生来说，小到日常的电子记录，大到老师上课的课件，都是生活学习中很重要的内容，可是如果排版不美观，难免会让人不愿读下去。因此，我觉得写一篇教导如何快速、简便地完成一篇简洁、美观的文章排版的指南，是很必要的了。</p>
+<p>那么，这篇“指北”适合什么人群呢？答案是：适合绝大多数的高中生、高中教师，甚至一些大学生。并且，如果你对自己的排版感到不满意，也可以读一读这篇文章，提升自己的能力。当然，这篇文章或多或少会有纰漏，希望大家指正。</p>
+<h2 id="0-准备工作">
+<a class="header-anchor" href="#0-%e5%87%86%e5%a4%87%e5%b7%a5%e4%bd%9c"></a>
+0. 准备工作
+</h2><h3 id="01-环境">
+<a class="header-anchor" href="#01-%e7%8e%af%e5%a2%83"></a>
+0.1 环境
+</h3><p>首先，请先明确你进行文字编辑所使用的工具，手机或是电脑？为了完成一份优秀的排版，极不推荐使用手机、平板等移动设备，因为这些设备对字体不太友好，而且屏幕较小，对眼睛不好。因此，本文是基于电脑（Windows 以及 Linux 系统）进行的。</p>
+<h3 id="02-工具">
+<a class="header-anchor" href="#02-%e5%b7%a5%e5%85%b7"></a>
+0.2 工具
+</h3><p>一般来说，一个 WPS Office 即可搞定全部内容，或者你也可以使用微软的 Office 全家桶，甚至开源的 Libre office，操作逻辑基本是一致的。如果你对自己有更高的要求，可以学习一下 LaTeX 的使用，以后我也会写一篇《$\LaTeX$ 快速上手》供大家学习。</p>
+<h2 id="1-关于字体">
+<a class="header-anchor" href="#1-%e5%85%b3%e4%ba%8e%e5%ad%97%e4%bd%93"></a>
+1. 关于字体
+</h2><p>字体是什么？你现在看到的这篇文章，不出意外的话是“霞鹜文楷”，大体属于楷体字。当然，本文不打算涉及这么深，先来认识几个常见的字体。</p>
+<h3 id="11-宋体">
+<a class="header-anchor" href="#11-%e5%ae%8b%e4%bd%93"></a>
+1.1 宋体
+</h3><p>宋体，一般用在书籍的印刷当中，你每天写的作业、卷子，基本都是宋体的，字体大多如下图所示</p>
+<p><img src="https://www.kuqilin.top/images/gao-zhong-sheng-pai-ban-zhi-bei/song-ti.svg" 
+     alt="宋体" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></p>
+<p>边边角角有一些衬线装饰，比较美观，适合作为<strong>正文</strong>字体使用。常见的黑体有 Windows 预装的<em>中易宋体</em>（在 Windows 上显示名称一般直接为<code>宋体</code>）、公文使用的方正公司的<em>方正小标宋</em>，开源的<em>思源宋体</em>等。</p>
+<h3 id="12-黑体">
+<a class="header-anchor" href="#12-%e9%bb%91%e4%bd%93"></a>
+1.2 黑体
+</h3><p>黑体，大多如下图所示，笔画粗细比较一致。正因为粗细一致，大多作为屏幕阅读的字体，一般也会用在文章的<strong>强调、加粗</strong>部分，或者文章标题。<br>
+常见的黑体有 Windows 预装的<em>中易黑体</em>（一般直接显示为<code>黑体</code>）、Windows 的默认字体<em>微软雅黑</em>、开源的<em>思源黑体</em>等。</p>
+<p><img src="https://www.kuqilin.top/images/gao-zhong-sheng-pai-ban-zhi-bei/hei-ti.svg" 
+     alt="黑体" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></p>
+<h3 id="13-楷体">
+<a class="header-anchor" href="#13-%e6%a5%b7%e4%bd%93"></a>
+1.3 楷体
+</h3><p>楷体</p>
+<p><img src="https://www.kuqilin.top/images/gao-zhong-sheng-pai-ban-zhi-bei/kai-ti.png" 
+     alt="楷体" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></p>
+
+        
+        <hr><p>本文2026-12-05首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-12-05</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+    </item>
+    
+      
+    
+
+    <item>
+      <title>百灵鸟的歌声</title>
+      <link>https://www.kuqilin.top/zh-tw/post/bai-ling-niao-de-ge-sheng/</link>
+      <pubDate>Mon, 26 Oct 2026 21:05:15 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/bai-ling-niao-de-ge-sheng/</guid>
+      <description>
+        <![CDATA[<h1>百灵鸟的歌声</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <blockquote>
+<p>我想把你比作一只百灵鸟<br>
+银铃般的笑声就像百灵鸟婉转的歌声<br>
+我原本便无法接近你<br>
+但只要远远地听到你的歌声<br>
+  你婉转的歌声<br>
+我便如冬天的破败残枝遇到春天的第一场雨<br>
+可荆棘将我的耳朵刺破<br>
+鲜血淋漓的巨大伤口<br>
+伤口带来的痛苦<br>
+远不及无法再听到你婉转歌声的痛苦<br>
+总有荆棘阻挡我前进<br>
+  所以我停下来了<br>
+但还不够<br>
+  命运的荆棘连我仅存的一丝可怜的希望都打破<br>
+它定义了<br>
+  在你的世界里没有我的容身之处</p>
+</blockquote>
+
+        
+        <hr><p>本文2026-10-26首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-10-27</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>诗</category>
+      
+    </item>
+    
+      
+    
+
+    <item>
+      <title>香橙派4Pro避坑指南</title>
+      <link>https://www.kuqilin.top/zh-tw/post/opi4pro-bi-keng-zhi-nan/</link>
+      <pubDate>Sat, 17 Oct 2026 16:41:30 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/opi4pro-bi-keng-zhi-nan/</guid>
+      <description>
+        <![CDATA[<h1>香橙派4Pro避坑指南</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <p>最近入手了一块香橙派 4 Pro 的板子，可惜这块板实在太小众了，网上鲜有教程，因此把自己所踩过的坑放出来，供大家参考。</p>
+<h2 id="系统镜像选择">
+<a class="header-anchor" href="#%e7%b3%bb%e7%bb%9f%e9%95%9c%e5%83%8f%e9%80%89%e6%8b%a9"></a>
+系统镜像选择
+</h2><p>官方的镜像有很多，有 Ubuntu、Debian、Android 等，想来很少人会选 Android，在此便不予谈论。</p>
+<p>在选择镜像之前，请先了解你所需要的功能。正所谓 “鱼和熊掌不可兼得”，香橙派 4 Pro 的 NPU 和 Tun 也不可兼得。<br>
+官方打包的镜像，无论是桌面版本还是服务器版本，无论是 Ubuntu 还是 Debian，都没有把 Tun 编译进去。而社区维护的 Armbian 虽然有编译 Tun 模块，但是因为香橙派 4 Pro 的 NPU 驱动是闭源的，所以 Armbian 并不能用上 NPU。</p>
+<p>总而言之，如果你需要使用<strong>代理软件</strong>，如 Mihomo 等，则需选择社区版 Armbian；如果你需要使用 NPU，则选择官方镜像。</p>
+<h2 id="sftp-软件">
+<a class="header-anchor" href="#sftp-%e8%bd%af%e4%bb%b6"></a>
+SFTP 软件
+</h2><p>相信大家都会把 ssh 的密码登录关掉，换成公钥登录。然而，部分安卓的 SFTP 软件用的库十分老旧，导致现在大部分<code>ssh-keygen</code>生成的<code>rsa</code>和<code>ed25519</code>密钥无法使用，比如<code>Material Files</code>和<code>ServerBox</code>两位。</p>
+<p>为了在这两个软件上连上你的 Pi，并且足够安全，你需要再生成一个<code>ecdsa</code>的密钥，使用：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">ssh-keygen -t ecdsa -b <span class="m">256</span>
+</span></span></code></pre></div><p>将生成的公钥放在 Pi 上，将私钥给<code>ServerBox</code>和<code>Material Files</code>即可正常使用。</p>
+<hr>
+<p>本文将持续更新</p>
+
+        
+        <hr><p>本文2026-10-17首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-10-17</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>记录</category>
+      
+    </item>
     
       
     
@@ -254,7 +1126,7 @@ Btw，$2026$年$02$月$16$日，是本世纪第$9178$天😆</p>
 <p>对了，今年参加了“十佳学生”竞选。本来以为那个体测成绩会绊我一脚，结果却给我过了第一轮的“广雅好少年”。广雅真草台，本来说好要假期就给我们制作海报的，结果拖到八月底，29 号才发了方案……怎么说呢？只好斥巨资开了个<em>Canvas可画</em>的会员，耗时两天做出了这个玩意：</p>
 <details class="details custom-block">
   <summary>想看就给我乖乖开网页😉</summary>
-  <div class="details-content"><p><img src="https://image.kuqilin.eu.org/2026/10GoodStudents.jpg" 
+  <div class="details-content"><p><img src="https://image.kuqilin.eu.org/2026/10GoodStudents.jpg.bad" 
      alt="海报" 
      referrerpolicy="no-referrer" 
      loading="lazy" /></p>
@@ -1021,892 +1893,6 @@ $$<p>声明：本文不遵从 CC BY-NC-SA 许可协议，不允许转载。</p>
       </description>
       
         <category>教程</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>晚修延时摄影项目介绍</title>
-      <link>https://www.kuqilin.top/zh-tw/post/class-night-lapse/</link>
-      <pubDate>Sun, 23 Aug 2026 10:17:53 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/class-night-lapse/</guid>
-      <description>
-        <![CDATA[<h1>晚修延时摄影项目介绍</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          
-  <blockquote class="alert-blockquote tips">
-    <p class="alert-heading">
-      Tips
-    </p>
-    <p><p>项目地址：<a href="https://github.com/kuqilin/classNightLapse">github.com/kuqilin/classNightLapse</a></p></p>
-  </blockquote>
-
-<h2 id="背景">
-<a class="header-anchor" href="#%e8%83%8c%e6%99%af"></a>
-背景
-</h2><p>想用班上一体机的摄像头来拍班级晚修的延时摄影，因此写了这个简单的 Python 程序。非常好用哈，在晚修前运行这个程序，没有痕迹，下晚修后就能看到成片了 ^_^</p>
-<p>全程只需要 <code>opencv-python</code> 和 <code>requests</code> 两个依赖，核心就是一个 <code>main.py</code>，简单粗暴。</p>
-
-  <blockquote class="alert-blockquote note">
-    <p class="alert-heading">
-      Note
-    </p>
-    <p><p>附带效果：程序运行期间摄像头会被一直占用，所以老师也没法通过希沃云班远程看我们晚修了（嘘，这算是写这个程序的一大动力）🤫</p></p>
-  </blockquote>
-
-<h2 id="功能特性">
-<a class="header-anchor" href="#%e5%8a%9f%e8%83%bd%e7%89%b9%e6%80%a7"></a>
-功能特性
-</h2><ul>
-<li><strong>定时自动拍摄</strong>：设置开始 / 结束时间（默认 18:55–20:35，正好覆盖一节晚修），到点自动开拍，结束自动保存</li>
-<li><strong>拍摄间隔可调</strong>：默认 1 秒拍一帧，一节晚修 100 分钟 ≈ 6000 帧，最终以 30fps 合成，成片约 3 分多钟</li>
-<li><strong>自动时间戳</strong>：每帧右上角叠加当前时间，背景色根据画面亮度自适应（亮背景黑底白字，暗背景白底黑字）</li>
-<li><strong>双输出日志</strong>：控制台和日志文件同步记录，方便排查&quot;为什么没拍上&quot;</li>
-<li><strong>可选 WebDAV 上传</strong>：拍完自动把成片传到网盘（默认关闭，需要自己改配置）</li>
-</ul>
-<h2 id="项目结构">
-<a class="header-anchor" href="#%e9%a1%b9%e7%9b%ae%e7%bb%93%e6%9e%84"></a>
-项目结构
-</h2><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">classNightLapse/
-</span></span><span class="line"><span class="cl">├── main.py            <span class="c1"># 全部代码，单文件</span>
-</span></span><span class="line"><span class="cl">├── requirements.txt   <span class="c1"># opencv-python、requests</span>
-</span></span><span class="line"><span class="cl">├── LICENSE            <span class="c1"># MIT</span>
-</span></span><span class="line"><span class="cl">└── .gitignore         <span class="c1"># 忽略 outputs/ logs/ 等</span>
-</span></span></code></pre></div><h2 id="核心实现解析">
-<a class="header-anchor" href="#%e6%a0%b8%e5%bf%83%e5%ae%9e%e7%8e%b0%e8%a7%a3%e6%9e%90"></a>
-核心实现解析
-</h2><h3 id="配置区">
-<a class="header-anchor" href="#%e9%85%8d%e7%bd%ae%e5%8c%ba"></a>
-配置区
-</h3><p>所有参数都集中在文件头部，改起来非常直观：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">WEBDAV</span> <span class="o">=</span> <span class="kc">False</span>                 <span class="c1"># 是否启用 WebDAV 上传</span>
-</span></span><span class="line"><span class="cl"><span class="n">START_HOUR</span><span class="p">,</span> <span class="n">START_MINUTE</span> <span class="o">=</span> <span class="mi">18</span><span class="p">,</span> <span class="mi">55</span>
-</span></span><span class="line"><span class="cl"><span class="n">END_HOUR</span><span class="p">,</span> <span class="n">END_MINUTE</span> <span class="o">=</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">35</span>
-</span></span><span class="line"><span class="cl"><span class="n">CAMERA_INDEX</span> <span class="o">=</span> <span class="mi">0</span>               <span class="c1"># 摄像头编号</span>
-</span></span><span class="line"><span class="cl"><span class="n">OUTPUT_FILE</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;outputs/</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">_%H-%M-%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">.avi&#34;</span>
-</span></span><span class="line"><span class="cl"><span class="n">FPS</span> <span class="o">=</span> <span class="mi">30</span>                       <span class="c1"># 最终视频帧率</span>
-</span></span><span class="line"><span class="cl"><span class="n">FRAME_WIDTH</span> <span class="o">=</span> <span class="mi">1920</span>             <span class="c1"># 试了几个，只有这个能拍全班级</span>
-</span></span><span class="line"><span class="cl"><span class="n">FRAME_HEIGHT</span> <span class="o">=</span> <span class="mi">1080</span>            <span class="c1"># 3224 那个不够宽，拍不全</span>
-</span></span><span class="line"><span class="cl"><span class="n">INTERVAL_SECONDS</span> <span class="o">=</span> <span class="mi">1</span>           <span class="c1"># 拍摄间隔，单位秒</span>
-</span></span><span class="line"><span class="cl"><span class="n">SHOW_TIMESTAMP</span> <span class="o">=</span> <span class="kc">True</span>          <span class="c1"># 是否显示时间</span>
-</span></span><span class="line"><span class="cl"><span class="n">LOG_FILE</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">&#34;logs/</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">_%H-%M-%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">.log&#34;</span>
-</span></span></code></pre></div><p>这里有个小细节：分辨率是试出来的，只有 <code>1920x1080</code> 能把整个班级拍全。输出文件和日志文件名都带时间戳，每次运行不会互相覆盖。</p>
-<h3 id="主流程-main">
-<a class="header-anchor" href="#%e4%b8%bb%e6%b5%81%e7%a8%8b-main"></a>
-主流程 <code>main()</code>
-</h3><p>整体思路很清晰：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># 1. 如果已经过了结束时间，直接退出</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 2. 如果还没到开始时间，睡到开始前 2 秒</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 3. 打开摄像头、设分辨率、读一帧确定尺寸</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 4. 创建 VideoWriter，精确对齐开始时间拍第一帧</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 5. while 循环按绝对时刻拍摄，直到结束时间</span>
-</span></span><span class="line"><span class="cl"><span class="c1"># 6. finally 里释放资源，统计帧数，可选上传 WebDAV</span>
-</span></span></code></pre></div><p>值得一说的有两个点：</p>
-<p><strong>提前 2 秒打开摄像头</strong>。摄像头初始化需要时间，如果到点才开始初始化，第一帧会晚于预定时刻。所以程序在开始时间前 2 秒就打开摄像头，等真正到点了直接抓帧，保证第一帧精确落在 18:55:00。</p>
-<p><strong>绝对时刻调度防漂移</strong>。拍摄循环里没有用&quot;睡 1 秒&quot;这种相对间隔，而是维护一个 <code>next_capture</code> 绝对时刻，每拍完一帧就 <code>next_capture += timedelta(seconds=INTERVAL_SECONDS)</code>，再睡到那个时刻：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="c1"># 下一个预定拍摄时刻（绝对时间，避免累积偏差）</span>
-</span></span><span class="line"><span class="cl"><span class="n">next_capture</span> <span class="o">+=</span> <span class="n">timedelta</span><span class="p">(</span><span class="n">seconds</span><span class="o">=</span><span class="n">INTERVAL_SECONDS</span><span class="p">)</span>
-</span></span></code></pre></div><p>这样即使某次 <code>sleep</code> 或抓帧慢了，也不会把误差累积到后面，长跑一节课也不会越拍越飘。这个细节很关键，延时摄影最怕的就是节奏漂移。</p>
-<h3 id="时间戳-draw_timestamp">
-<a class="header-anchor" href="#%e6%97%b6%e9%97%b4%e6%88%b3-draw_timestamp"></a>
-时间戳 <code>draw_timestamp()</code>
-</h3><p>每帧右上角叠加时间，背景色是<strong>根据画面亮度自适应</strong>的——先取背景框区域的平均亮度，亮背景用黑底白字，暗背景用白底黑字：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">mean_brightness</span> <span class="o">=</span> <span class="n">cv2</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">gray</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
-</span></span><span class="line"><span class="cl"><span class="k">if</span> <span class="n">mean_brightness</span> <span class="o">&gt;</span> <span class="mi">128</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">bg_color</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>          <span class="c1"># 黑色背景</span>
-</span></span><span class="line"><span class="cl">    <span class="n">text_color</span> <span class="o">=</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span>  <span class="c1"># 白色文字</span>
-</span></span><span class="line"><span class="cl"><span class="k">else</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">    <span class="n">bg_color</span> <span class="o">=</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span>    <span class="c1"># 白色背景</span>
-</span></span><span class="line"><span class="cl">    <span class="n">text_color</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>        <span class="c1"># 黑色文字</span>
-</span></span></code></pre></div><p>再用 <code>cv2.addWeighted</code> 做 0.6 透明度的半透明底，效果比直接白字好看不少，晚修教室灯光忽明忽暗也不会看不清。</p>
-<h3 id="日志-logprint">
-<a class="header-anchor" href="#%e6%97%a5%e5%bf%97-logprint"></a>
-日志 <code>logprint()</code>
-</h3><p>同时写控制台和日志文件，每行都带时间戳。晚上在教室一体机上跑的时候，你不可能一直盯着屏幕看，出问题了翻日志就行：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="k">def</span> <span class="nf">logprint</span><span class="p">(</span><span class="n">message</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s1">&#39;</span><span class="se">\n</span><span class="s1">&#39;</span><span class="p">):</span>
-</span></span><span class="line"><span class="cl">    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;[</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="n">end</span><span class="p">)</span>
-</span></span><span class="line"><span class="cl">    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">LOG_FILE</span><span class="p">,</span> <span class="s1">&#39;a&#39;</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s1">&#39;utf-8&#39;</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
-</span></span><span class="line"><span class="cl">        <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="sa">f</span><span class="s2">&#34;[</span><span class="si">{</span><span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">()</span><span class="o">.</span><span class="n">strftime</span><span class="p">(</span><span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1"> %H:%M:%S&#39;</span><span class="p">)</span><span class="si">}</span><span class="s2">] </span><span class="si">{</span><span class="n">message</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">end</span><span class="si">}</span><span class="s2">&#34;</span><span class="p">)</span>
-</span></span></code></pre></div><h3 id="webdav-上传-upload_webdav">
-<a class="header-anchor" href="#webdav-%e4%b8%8a%e4%bc%a0-upload_webdav"></a>
-WebDAV 上传 <code>upload_webdav()</code>
-</h3><p>默认关闭。开启后拍完会把成片用标准 PUT 请求传到 WebDAV 网盘（用的是 <code>HTTPBasicAuth</code> 认证），这样不用回教室就能在手机上看到成片：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-python" data-lang="python"><span class="line"><span class="cl"><span class="n">resp</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">put</span><span class="p">(</span>
-</span></span><span class="line"><span class="cl">    <span class="n">url</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="n">data</span><span class="o">=</span><span class="n">data</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="n">auth</span><span class="o">=</span><span class="n">HTTPBasicAuth</span><span class="p">(</span><span class="n">USERNAME</span><span class="p">,</span> <span class="n">PASSWORD</span><span class="p">),</span>
-</span></span><span class="line"><span class="cl">    <span class="n">timeout</span><span class="o">=</span><span class="mi">120</span><span class="p">,</span>
-</span></span><span class="line"><span class="cl">    <span class="n">verify</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  <span class="c1"># 忽略 SSL 证书问题</span>
-</span></span><span class="line"><span class="cl"><span class="p">)</span>
-</span></span></code></pre></div><p>如果要用 WebDAV，记得自己改配置并重新编译。</p>
-<h3 id="异常兜底">
-<a class="header-anchor" href="#%e5%bc%82%e5%b8%b8%e5%85%9c%e5%ba%95"></a>
-异常兜底
-</h3><p><code>while</code> 循环外面包了 <code>try / except KeyboardInterrupt</code>，即使中途被人 Ctrl+C 打断，也会在 <code>finally</code> 里正常释放摄像头、保存已经拍到的部分，不会丢帧丢文件。</p>
-<h2 id="使用方法">
-<a class="header-anchor" href="#%e4%bd%bf%e7%94%a8%e6%96%b9%e6%b3%95"></a>
-使用方法
-</h2><div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">pip install -r requirements.txt
-</span></span><span class="line"><span class="cl">python main.py
-</span></span></code></pre></div><p>到点自动开拍，结束自动保存成片到 <code>outputs/</code> 下。日志在 <code>logs/</code> 下。</p>
-<p>想部署到班上一体机的话，可以根据 <code>.gitignore</code> 里预留的 <code>build/</code>、<code>dist/</code>、<code>*.spec</code> 用 PyInstaller 打成 exe，直接双击运行，非常省事。</p>
-<h2 id="总结">
-<a class="header-anchor" href="#%e6%80%bb%e7%bb%93"></a>
-总结
-</h2><p>一个单文件就能搞定的延时摄影小工具：定时开拍、自动时间戳、防漂移调度、日志兜底，功能不多但都很实用。代码量不大，感兴趣的可以直接去看源码：<a href="https://github.com/kuqilin/classNightLapse">classNightLapse</a>。</p>
-<p>下次晚修，记得提前 2 分钟运行它，下课后就能收获一份属于全班的三分钟延时大片了 🎬</p>
-
-        
-        <hr><p>本文2026-08-23首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-23</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>敦行志 第五期</title>
-      <link>https://www.kuqilin.top/zh-tw/post/dun-xing-zhi-5/</link>
-      <pubDate>Mon, 17 Aug 2026 00:00:00 &#43;0000</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/dun-xing-zhi-5/</guid>
-      <description>
-        <![CDATA[<h1>敦行志 第五期</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          <h1 id="敦行志">
-<a class="header-anchor" href="#%e6%95%a6%e8%a1%8c%e5%bf%97"></a>
-敦行志
-</h1><p><strong>广东广雅中学2027届高三级组</strong></p>
-<p><strong>第5期</strong></p>
-<p><strong>2026年8月17日</strong></p>
-<h2 id="编者按">
-<a class="header-anchor" href="#%e7%bc%96%e8%80%85%e6%8c%89"></a>
-编者按
-</h2><blockquote>
-<p>李普曼警示我们：别把“刻板印象”当成全部真相。备考中，若只盯着平均分、纠结一时进退，便是陷入了认知盲点。真正的破局，在于看懂“二八定律”背后的事律逻辑——80%的提分，往往来自20%的核心漏洞。愿你们跳出“线性努力”的陷阱，在AI浪潮前找准属于自己的“优先连接”，教本务实，行稳致远。</p>
-</blockquote>
-<h2 id="这一种认知陷阱人人都很难避开">
-<a class="header-anchor" href="#%e8%bf%99%e4%b8%80%e7%a7%8d%e8%ae%a4%e7%9f%a5%e9%99%b7%e9%98%b1%e4%ba%ba%e4%ba%ba%e9%83%bd%e5%be%88%e9%9a%be%e9%81%bf%e5%bc%80"></a>
-这一种认知陷阱，人人都很难避开
-</h2><p>我们很少觉得自己活在偏见之中。更多时候，我们只是相信，某些人“向来如此”，某些事“本来就该这样”。</p>
-<p>面对复杂的世界，大脑不可能每次都从头观察、分析和判断。它会借助已有的经验与印象，迅速理解眼前的一切。这种认知捷径帮助我们节省时间，却也可能让我们只看见符合预期的部分——它就是沃尔特·李普曼在《舆论》中所说的“刻板印象”。</p>
-<p>在近百年前（1922年），他就从刻板印象的形成与作用谈起，继而以进化论、机械革命和美国社会为例，层层拆解“进步”如何从一种历史经验，逐渐变成不容怀疑的偏见……</p>
-<p>其实，刻板印象并不可怕。真正危险的是，我们忘记了它只是帮助理解现实的工具，却把它当成了现实本身。</p>
-<h3 id="1-人们常常只看见他们想看见的">
-<a class="header-anchor" href="#1-%e4%ba%ba%e4%bb%ac%e5%b8%b8%e5%b8%b8%e5%8f%aa%e7%9c%8b%e8%a7%81%e4%bb%96%e4%bb%ac%e6%83%b3%e7%9c%8b%e8%a7%81%e7%9a%84"></a>
-1. 人们常常只看见他们想看见的
-</h3><p>刻板印象中的世界并非迎合我们喜好标准的世界，只不过是符合我们预期的世界。如果事物之间有些联系，我们就会产生某种熟悉感，而且我们会感到自己正随着事物的发展而变化。</p>
-<p>若我们是渴望活得自由自在的雅典人，那我们的奴隶必须天生就是奴隶。若我们之前对朋友说自己可以在95杆之内完成高尔夫18洞然而事实上用了110杆，那我们会告诉朋友原因是自己今天没发挥好，这也就等于表明自己和那些需要多打15杆才能完成的蠢货不是一回事。</p>
-<p>若非每一个时代都有为数不多的人愿意去孜孜不倦地整理、归纳和升华各种刻板印象，并将其转化为《政治经济学定律》《政治学原理》一类的逻辑体系，我们绝大多数人可能始终会依据各种杂乱无章、交替出现的刻板印象各行其是。一般而言，只要我们谈及文化、传统和群体精神，就一定会想起那些天才们创造的逻辑体系。</p>
-<p>如今，已经没有人怀疑不断研究和评价这些理想化逻辑体系的必要性，但历史学家、政治家和公众人物不会就此裹足，因为左右历史进程的并非某个天才所总结的逻辑体系，而是每个人脑海中交替出现的模仿、复制、伪造、类比和歪曲。</p>
-<p>一位如丽莎夫人一样低眉顺眼的评论家说：</p>
-<blockquote>
-<p>“相对论向人们宣示，它自己一定会发展成如进化论一样的普适性原理。进化论起初只是一项专门的生物学假说，后来则演变为适用于几乎全部生活范畴的启发性规律，被运用在风俗习惯、道德、宗教、哲学、艺术、蒸汽机、电车等各个领域。一切都在‘进化’。‘进化’变成一个寻常可见的字眼。而在很多情况下，当进化论原本的准确含义荡然无存，其演化出来的理论亦受到曲解时，这一理论本身也变得含糊不清。</p>
-<p>我们完全可以大胆预言，相对论也会拥有相似的命运和发展进程。这项物理学专业理论目前尚不能被人们完全理解；未来，它也会变得更加模糊。历史将会重演。正如进化论一样，当人们对相对论展开了大量通俗易懂却科学性欠佳的解释之后，后者将会迈开征服世界的步伐。我们认为，相对论到那时可能会被称作相对主义。</p>
-<p>毫无疑问，对于这一理论的诸多更为广泛的运用方式将会大行其道，其中一些会显得滑稽可笑，还有一大部分则会成为老生常谈。紧接着，这一物理学原理，这颗已经成长为参天巨木的小种子，将会再一次成为科学家的纯专业兴趣。”</p>
-</blockquote>
-<p>然而，在征服世界的过程中，相对论必须要与现实的某些方面有所契合，无论这种契合是否严密。</p>
-<p>伯里（Bury）教授指出，进步观这个东西长期以来都是人们设想出来的。他写道：“这种人们设想中的观念若不能表现为某种外在的具体形象，或未能得到某种显著的现实证据支持，便很难渗透到普世观念中并为普罗大众所了解。对于进步观而言，这两个条件在1820—1850年间（的英国）都得到了满足。”</p>
-<p>最有力的支持来自于机械革命。“出生于19世纪初的人在不满30岁的时候就已经看到了汽轮航运的高速发展，看到了城镇和家庭的汽灯照明，看到了第一条铁路的开通。”在普通人的观念中，这样的奇迹让他们形成了一种意识，认为人类是完美的。</p>
-<p>正如伯里教授所言，进化论原本是介于悲观主义和乐观主义之间的中立观念，但由于其宣称变革是永恒的，且人们在现实中见证了这种变革如何体现着人类对自然的有力征服，于是大众意识便将两者混为一谈了。进化原是达尔文自己的设想，后经赫伯特·斯宾塞的复杂加工，竟变成了“向着完美演化的过程”。</p>
-<h3 id="2-当进步成为不容怀疑的常识">
-<a class="header-anchor" href="#2-%e5%bd%93%e8%bf%9b%e6%ad%a5%e6%88%90%e4%b8%ba%e4%b8%8d%e5%ae%b9%e6%80%80%e7%96%91%e7%9a%84%e5%b8%b8%e8%af%86"></a>
-2. 当“进步”成为不容怀疑的常识
-</h3><p>诸如“进步”和“完美”这样的刻板印象，大体上是由机器的发明所构建的。总的来说，这种机器发明直至今日还在继续。</p>
-<p>在美国，机械工业进步的奇观比世界上任何地方都更为壮美，甚至已经对全部道德准则产生了影响。美国人几乎可对任何侮辱逆来顺受，但绝不能容忍被人指责不思进取。</p>
-<p>无论对于土生土长的美国人还是新移民来说，美国物质文明的巨大进步总是令人大开眼界。这样的物质文明进步令美国人形成了一种用以观察世界的基础刻板印象：乡村会变成大都市，其貌不扬的建筑会变为摩天大楼，小的会变大，慢的会变快，穷的会变富，少的会变多，一切都会更上一层楼。</p>
-<p>当然，并非所有美国人都这样看世界。亨利·亚当斯（Henry Adams）不会，威廉·阿伦·怀特（William Allen White）也不会。但总有人会。这些人出现在杂志上，鼓吹着成功学，扮演着美国的建设者的角色。</p>
-<p>他们的观点大抵如此。他们宣扬进化、进步、繁荣，宣扬美国派的做事方式。我们当然可以对此不屑一顾，但事实上，这些人的行为模式在人类的总体行为模式中，十分具有代表性。</p>
-<p>这种模式对待某一事物采取客观的价值标准，对待另一事物又采取世俗的标准，对待第三个事物却可能会大肆宣扬量化思维方式。毫无疑问，这种观念把卓越等同于规模大，把幸福等同于速度快，把人的天性等同于发明新装置。同样的动机还在持续影响人们的道德准则。人们对于最大、最快、最高、最小（若你是手表或显微镜的生产者）的渴望，对于登峰造极和无与伦比的效果的追求，实质上可能已经被视为一种高尚的热情。</p>
-<p>无疑，美国人的进步观与其经济状况和人性特点所折射出的大量社会现实是相符合的。它将不计其数的斗争、占有欲和对权力的极度渴望转变为生产劳动。甚或直到如今，它始终未曾严重挫伤过这个社会中活跃分子的活跃本性。</p>
-<p>正是这些人创造了一种文明，这种文明使他们在工作、交媾和娱乐中都能获得充分的满足感。而他们对山川、原野和远方的征服以及在人与人的竞争中所获得的胜利，甚至在一定程度上发挥了宗教的功能，即某种具有普适性的交融感。</p>
-<p>这种模式依照理想—实践—成果的顺序运行，取得了前所未有的成功，竟致使任何试图对其提出挑战的人都被当作反美分子。</p>
-<h3 id="3-当现实开始不按预期发展">
-<a class="header-anchor" href="#3-%e5%bd%93%e7%8e%b0%e5%ae%9e%e5%bc%80%e5%a7%8b%e4%b8%8d%e6%8c%89%e9%a2%84%e6%9c%9f%e5%8f%91%e5%b1%95"></a>
-3. 当现实开始不按预期发展
-</h3><p>然而，在这种模式下描绘出的世界必然是狭隘而片面的。将进步等同于“发展”的思维定式意味着社会环境中的诸多方面都被直接无视。总体而言，美国人由于对眼下这种关于“进步”的刻板印象深信不疑，而习惯性地对不符合“进步观”的东西视而不见。</p>
-<p>他们看到了城市的扩张，却无视贫民窟的增多；他们为人口普查的结果欢呼雀跃，却无视空间的过度拥挤；他们骄傲地展示着社会的成长，却无视农民和无法融入社会的移民群体的漂泊生活；他们疯狂地发展工业，却罔顾自然资源的过度消耗；他们组建巨头公司，却将产业关系的协调抛诸脑后；他们将美国打造为全世界最强大的国家之一，却未曾想过以怎样的体系或理念去摆脱自身孤立无援的境况；他们在精神和物质都尚未准备好的情况下卷入了世界大战，直到踉踉跄跄地走出战场时，才意识到一切都是空中楼阁，自己从战争中什么都没学到。</p>
-<p>在世界大战中，美国式刻板印象的优点和缺点得到了清晰的展示。只要不断征兵、筹集无数借款、建造无数的战舰、生产大量的武器并全力以赴，就能赢得战争的胜利。这种观念符合传统的刻板印象，并确然创造出了一些实实在在的奇迹。但在深受这种刻板印象影响的群体中，却鲜有人去思考胜利的果实到底是什么，以及如何收获胜利的果实。因此，目标完全被忽视了，或者被认为是不言而喻的。而在刻板印象的作用下，胜利也被仅仅定义为战场上的大获全胜。</p>
-<p>在和平年代，没人关心速度最快的汽车是用来做什么的；在战争时期，也不会有人在乎取得“彻底的胜利”究竟目的何在。然而在巴黎，这套刻板印象严重背离了事实。不打仗的时候，你尽可不断用大的东西替换小的东西，再用更大的东西替换大的东西；而一旦打起仗来，假若你已经赢得了绝对的胜利，就绝不可能继续赢得“更绝对”的胜利。你必须用一种完全不同的模式来处理问题。若缺少了这种模式，那么战争于你及许多和你一样的善良人而言，便只能是一个枯燥乏味的寡淡结局。</p>
-<p>这意味着，在某一节点上，刻板印象和事实情况（而事实不容忽视）一定会发生冲突。这个节点必然存在，因为我们脑海中关于事物的印象远比事物实际的起伏转折要简单、稳定得多。因此，在某个时刻，这个盲点会从视野的边缘走向中心。</p>
-<p>此时，除非有批评家勇敢地站出来发出警告，或领导人能够理解这种变化，或人们拥有宽容的习惯，否则本来有助于人们在认识中简化努力、集中精力的刻板印象——比如1917年、1918年的情况——就会转而蒙蔽人们的双眼、妨碍人们的努力、浪费人们的精力。</p>
-<h3 id="4-盲点有用但并不总是如此">
-<a class="header-anchor" href="#4-%e7%9b%b2%e7%82%b9%e6%9c%89%e7%94%a8%e4%bd%86%e5%b9%b6%e4%b8%8d%e6%80%bb%e6%98%af%e5%a6%82%e6%ad%a4"></a>
-4. 盲点“有用”但并不总是如此
-</h3><p>不加批判地固守刻板印象不仅会使我们对许多本应被纳入考虑的东西视而不见，而且一旦日后反省清算，刻板印象土崩瓦解，那么即便自己当时拥有一些理性智慧，对重要问题也做了一些严肃思考，这些思考的结果也会一并坍塌。</p>
-<p>所有的循环往复都有一个共同点，即在每一套刻板印象中，都存在某个节点，一旦达到这个节点，努力就会告停，事情则会朝向你所期望的方向自行发展。激进的刻板印象会强有力地刺激人们的行为，甚至使人们无须再去试图判断这是什么样的行为，以及为什么要有这样的行为。</p>
-<p>盲点会掩盖某些事实。若事实未被掩盖，并被纳入了考虑，它就会去审视人在刻板印象驱驰下的所作所为。如果改革论者像笑话里的那个人一样自问到底想如何利用自己因打破纪录而节省下来的时间，如果自由放任主义的鼓吹者除了考虑人的自由和旺盛的精力之外还兼顾其他观点中所提到的人性，如果集体主义者也稍微考虑一下如何让官方守住其领导地位这一难题，如果帝国主义者敢于质疑自己的灵感……那么我们就会看到更多的哈姆雷特和更少的亨利五世。</p>
-<p>这是因为，盲点的存在会使人们摆脱有可能令其注意力涣散的种种想法；这些想法一旦为人们所感知，就会连同其所引起的情绪，共同导致犹豫不决和意志薄弱。</p>
-<p>因此，刻板印象的存在不仅帮助我们在忙碌的生活中节省时间，维护我们在社会中的地位，还阻止我们规范、全面地观察世界，在最大程度上消弭了我们可能有的迷惑。</p>
-<p>别轻易把成见当作事实，真正开阔的人生，始于保持独立思考，也始于允许现实修正自己。</p>
-<h2 id="有一种清醒叫二八定律">
-<a class="header-anchor" href="#%e6%9c%89%e4%b8%80%e7%a7%8d%e6%b8%85%e9%86%92%e5%8f%ab%e4%ba%8c%e5%85%ab%e5%ae%9a%e5%be%8b"></a>
-有一种清醒，叫“二八定律”
-</h2><p>生活中，很多人都听说过“二八定律”：少数人掌握多数资源，少数选择带来大部分结果，少数关键节点影响着整个系统。但我们或许很少追问，这种看似简单的比例背后，究竟有什么深刻的道理。</p>
-<p>北大金融学家欧阳良宜在新作《万物之理》中提醒我们，“二八定律”并不只是一条关于财富或成功的经验总结，其背后是更为普遍的幂律法则。它存在于商业、网络、社会乃至自然系统之中，也影响着每个人的机会与选择。</p>
-<p>看清这一规律，并不是为了接受差距、屈从命运，而是为了重新审视努力的方向，在尚未拥挤的新赛道上，找到属于自己的破局机会。</p>
-<h3 id="1-你以为的平均正在遮蔽真实世界">
-<a class="header-anchor" href="#1-%e4%bd%a0%e4%bb%a5%e4%b8%ba%e7%9a%84%e5%b9%b3%e5%9d%87%e6%ad%a3%e5%9c%a8%e9%81%ae%e8%94%bd%e7%9c%9f%e5%ae%9e%e4%b8%96%e7%95%8c"></a>
-1. 你以为的“平均”正在遮蔽真实世界
-</h3><p>人类很早就学会了用平均来理解世界：平均身高、平均工资、平均寿命和平均绩效。我们相信，书山有路勤为径，努力可以让我们超过平均线。这种看似公平的叙述，构成了现代社会大量制度设计与舆论叙事的基础。它温和、有序和激励人心，也让大多数人相信自己并不落后于他人。</p>
-<p>然而，现实世界并不总是按照平均数运行。在复杂系统中，真正决定资源流动、权力结构、社会变动的，往往是那些罕见但具有巨大影响力的极端事件、极端个体与极端连接。这就是幂律分布的真实逻辑，极少数人主导了绝大多数结果。从心理学角度看，人类的大脑并不擅长理解幂律现象。我们在进化过程中主要处理的是局部、低复杂度的信息，线性因果和正态波动足以解释大多数日常经验。</p>
-<p>在一个狩猎采集社会中，人们不会遇到“财富差距达到10万倍”或“病毒传播成千上万倍扩张”的事件。因此，大脑天生倾向于线性思维。我们会高估小概率事件（比如彩票中奖）的影响，低估极端值（比如平台头部流量）的统治性，并始终认为努力终有回报。但在幂律世界中，增长不是线性的，影响力也不按百分比分配，而是以指数差异的方式集中，此时，平均值便失去了意义。</p>
-<p>这种认知偏差导致我们对世界的结构性不均衡缺乏直觉感知。比如，许多人会以为社交网络上的10万个粉丝只是“比我的粉丝多一些”，而不是在传播结构中属于另一个数量级；会以为一家公司的规模比另一家大10倍只是规模不同，而忽视前者可能同时拥有之于后者100倍的资本优势、品牌扩散能力与市场控制权。这种误判不仅存在于个人认知中，还体现在社会制度对幂律的系统性遮蔽上。</p>
-<p>现代社会的制度设计往往有意或无意地回避幂律结构的显性表达。例如，教育体系通过年级制度和考试标准来制造看似公平的差异，但真正决定学生未来社会阶层的，并非考试成绩本身，而是其所处学校、家庭资源、信息密度与机会网络等。这些因素大多数并不出现在评分表上，但它们在结构中的权重有时甚至大于分数。</p>
-<p>而企业管理中的KPI制度、组织绩效评价，也常以人人均有贡献为假设前提，忽视了往往只有 10% 的员工创造了 90% 的商业价值。在国家统计中，人均GDP成为衡量经济水平的基础单位。然而在人均数值之下，隐藏的是财富不均与结构性机会失衡。我们自己也常常身在幂律系统之中，却未必能够意识到。我们每天刷短视频，几乎只刷到那 1% 热度内容的不同分身；我们最常使用的App不过三五个，却已经占据了 90% 以上的手机使用时间；我们听的歌、看的书、读的公众号、买的商品，有极大概率是来自极小比例的生产者。这些现象不是偶然，而是结构逻辑的自然结果。内容平台的算法强化了这种趋势。头部“UP主”通过流量获得曝光，曝光带来点赞，点赞反过来影响算法分发，而算法再把更多的流量推向这些头部内容。在这一循环中，大多数创作者几乎没有机会获得可见度，即便他们的内容比起头部“UP主”并不逊色。</p>
-<p>幂律结构不是我们无法理解的高深知识，而是每天实际生活的底层机制。我们实际上活在一个头部主导、尾部沉默的结构中，只是整个系统刻意为我们装上了一副平均主义的滤镜。这种遮蔽不仅让我们低估风险，也让我们在制度安排、文化心理和公共话语中误判了权力与资源的真正分布方式。</p>
-<p>理解这一点，并不意味着我们必须反对幂律或否定结构性集中。问题的关键不在于结构，而在于我们是否意识到它的存在，以及是否拥有足够的制度工具去识别、应对、调节这些极端所带来的系统性风险。在幂律世界中，最大的风险不在于不平等，而在于我们自以为是平等的。</p>
-<h3 id="2-真正的逆袭不是在旧赛道上拼命">
-<a class="header-anchor" href="#2-%e7%9c%9f%e6%ad%a3%e7%9a%84%e9%80%86%e8%a2%ad%e4%b8%8d%e6%98%af%e5%9c%a8%e6%97%a7%e8%b5%9b%e9%81%93%e4%b8%8a%e6%8b%bc%e5%91%bd"></a>
-2. 真正的逆袭不是在旧赛道上拼命
-</h3><p>这里纠正一个常见误解：尽管幂律主导世界，但是普通人也有可能逆袭上位。</p>
-<p>全球最富有的人之一杰夫·贝索斯（Jeff Bezos）出生于一个普通家庭，幼时父母离异，由继父抚养成人。他曾梦想成为理论物理学家，进入普林斯顿大学读书后才发现，世界只需要十个这样的天才，而自己肯定不在其中。于是他转向计算机和金融，进入华尔街对冲基金D.E. Shaw &amp; Co.任职，成为最年轻的副总裁。</p>
-<p>1994年，当他敏锐察觉到互联网用户正高速增长时，毅然辞职，驾车横跨美国，在西雅图创办了一家线上书店——亚马逊。贝索斯这个果断的决定从此为他开启一段幂律式的创业之旅，用技术和系统不断放大影响力，改变了全球商业格局。2026年8月3日。亚马逊创始人杰夫·贝索斯向美国证券交易委员会（SEC）提交文件，计划出售1500万股亚马逊股票，市值约40.7亿美元。如果你多读几部传记，就会发现朱元璋、拿破仑、乔布斯、马云和孙正义这样的成功者也起于微末。这些伟大创业者的成功，不是因为他们比别人更努力地在旧跑道上奔跑，而是因为他们在一个新的幂律曲线（互联网）刚刚启动、尚未形成头部锁定的时刻，果断成了那个优先连接的节点。</p>
-<p>逆袭的机会，在于跳上新的指数列车，而非在旧铁轨上加速。但是请注意，在幂律的头部形成之前，它往往看起来像是一个边缘的、不起眼的，甚至是可笑的荒原。</p>
-<h3 id="3-极端集中之后往往就是系统性崩塌">
-<a class="header-anchor" href="#3-%e6%9e%81%e7%ab%af%e9%9b%86%e4%b8%ad%e4%b9%8b%e5%90%8e%e5%be%80%e5%be%80%e5%b0%b1%e6%98%af%e7%b3%bb%e7%bb%9f%e6%80%a7%e5%b4%a9%e5%a1%8c"></a>
-3. 极端集中之后往往就是系统性崩塌
-</h3><p>在一个结构高度极端化的系统中，失衡并不是一种风险，而是一种必然。幂律分布带来的并非只是资源的集中与效率的提升，更是系统韧性的减弱。极少数节点掌控过多能量，意味着系统的稳定性依赖于少数关键点的健康与可控性。一旦这些节点被扰动、反馈链断裂，整个系统就会以超乎想象的速度瓦解。这种现象在自然界、经济系统与历史结构中都屡见不鲜。它并非源自坏运气或“黑天鹅”事件，而是幂律结构自身的宿命逻辑。人体是一个复杂的幂律系统。在新陈代谢、血管网络、神经递质扩散等层面，能量和信息都以近似幂律的方式分布。而癌细胞的崛起，正是一种幂律机制失控的表现。一枚微小的突变细胞，在正常免疫系统未能识别或抑制的前提下，通过自我复制—免疫逃逸—血管诱导—代谢重编程等机制，构建起一个反馈回路。当这种反馈的能量消耗路径嵌入整体系统，癌细胞便迅速蚕食原本均衡的细胞网络，迫使整个系统资源向其倾斜。</p>
-<p>这种结构性的倾斜带来两种后果：一是能量高度集中于异常节点，削弱了其他区域的功能；二是系统整体进入不可逆的崩溃轨道，最终以器官衰竭或全身系统性失败告终。</p>
-<p>2008年金融危机是幂律结构引发系统性崩盘的又一经典案例。在美国房地产市场价格持续上涨的背景下，金融机构通过资产证券化和信用杠杆不断放大收益，吸引更多资本进入同一通道。次贷本质上是对风险的打包与转移，是一种风险的结构性埋藏。电影《大空头》截图当房价持续上涨时，这种结构形成了“贷款—收益—评估增值—再贷款”的闭环。它看似安全、均衡，实则依赖极少数变量（如利率和违约率）的微调。然而一旦利率上升、房价下跌以及违约激增的反馈信号被市场放大，就会引发向下的正反馈循环（也就是恶性循环），资产贬值触发连环抛售。在这一机制中，整个全球金融系统的信心仿佛被单一变量引爆，其崩溃速度远超任何线性模型的预测。</p>
-<p>历史上的王朝兴衰，尤其是中国古代的盛极而衰模式，也体现出幂律系统的正反馈机制。在多数王朝初期，土地分配相对均衡，政府通过强制手段进行土地丈量与再分配。随着时间推移，权贵和官绅阶层通过裙带关系、金融放贷和垄断灌溉等方式逐步聚拢土地，导致贫农破产、国家税基萎缩、军事兵源枯竭、社会流动停滞。</p>
-<p>到某一时刻，这种结构性矛盾达到临界点。起义、财政崩溃、军事外敌和制度僵化往往同时发生，最终以“关机重启”的方式解决矛盾。非常遗憾，这样的剧情在历史上重复上演了很多次。正反馈的路径如果没有负反馈机制的调节，就只能通向系统瓦解的终点。</p>
-<h3 id="4-看清规则不是为了认命而是为了破局">
-<a class="header-anchor" href="#4-%e7%9c%8b%e6%b8%85%e8%a7%84%e5%88%99%e4%b8%8d%e6%98%af%e4%b8%ba%e4%ba%86%e8%ae%a4%e5%91%bd%e8%80%8c%e6%98%af%e4%b8%ba%e4%ba%86%e7%a0%b4%e5%b1%80"></a>
-4. 看清规则不是为了认命，而是为了破局
-</h3><p>系统性崩溃是结构分布失衡的结果。在幂律世界中，哪怕大多数指标处于健康状态，极少数关键节点一旦失控，就足以引发连锁震荡。正因为如此，我们需要重新思考治理与风险管理的逻辑：</p>
-<blockquote>
-<p>金融监管不能只关注平均杠杆率，更要盯紧集中放贷节点的反馈模型；<br>
-城市治理不能只考虑人均资源，更要识别超负荷系统的脆弱区域；<br>
-科技平台不能只优化整体活跃度，还必须应对头部溢用的系统性偏移；<br>
-社会制度不能只宣扬机会均等，更要建立对结构性失衡的修正机制。</p>
-</blockquote>
-<p>幂律并不意味着一定会崩溃，但一旦出现崩溃迹象，通常为时已晚。</p>
-<p>我们总是将极值分布视为一种错误。极端贫富、极端影响力、极端事件、极端灾难，似乎都意味着某种制度失败或道德失衡。然而，在幂律主导的世界中，极端并不是偶然出现的噪声，它是结构运行过程的自然产物，是系统内部规则被放大之后的有机结果。</p>
-<p>我们用三个核心机制解释了幂律结构为何普遍存在，且难以逆转：优先连接使得早期优势节点不断获得更多连接，路径依赖让偶然选择演化为长期锁定，正反馈机制则将微弱差异放大为结构性垄断。它们在数学上解释了幂律的分布特征，在现实中构成了互联网、金融、权力与生态系统中的支配性结构。</p>
-<p>而系统性风险的形成也正是这种结构失衡的后果。我们看到癌细胞如何夺取能量而牺牲整体系统，看到金融机构如何在看似安全的路径中积累不可控的杠杆风险，也看到一个朝代如何在土地与权力的正反馈机制中走向不可避免的崩溃。</p>
-<p>更重要的是，我们也揭示了人类对于幂律的系统性误判。这种误判源于进化心理的线性直觉、统计语言中的平均主义滤镜，以及制度叙事中的公平幻觉。它让我们在数字世界中低估平台的头部集中度，在经济系统中高估机会的均等性，在政治空间中误解结构性风险的真正来源。</p>
-<p>我们理解幂律，是为了看清系统演化的真正逻辑，而不是为了推翻这个结构。在分形的世界里，作为宇宙间目前唯一有生命的星球上的统治物种成员，作为人类共祖第一万代传人，本身就意味着你已经落在生物与社会幂律分布的极端一侧。</p>
-<p>我们要理解，在幂律结构下，个体的努力仍然重要，但方向比努力更重要。贝索斯、马云或乔布斯的传奇，本质上是他们在旧结构崩塌、新结构涌现的缝隙中，率先成了新网络的超级节点。对于普通人而言，对抗幂律锁定的唯一方式，不是在红海中内卷，而是去寻找那些尚未被定义的荒原，在那里建立你的第一次“优先连接”。在AI浪潮开始席卷全球之际，你看到机会了吗？</p>
-<p>幂律之下，没有真正意义的均衡态。我们所见的只是一个正在不断放大差异、固化结构、选择性地记忆路径的系统。但这并不可怕，请记住，幂律并不等于命运。</p>
-<p>幂律不是命运，看见规则的人，才更有机会成为破局者。</p>
-
-        
-        <hr><p>本文2026-08-17首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-17</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>敦行志</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>望文生义 · 成语辨析小测</title>
-      <link>https://www.kuqilin.top/zh-tw/post/wang-wen-sheng-yi-ce-yu/</link>
-      <pubDate>Sun, 16 Aug 2026 11:22:15 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/wang-wen-sheng-yi-ce-yu/</guid>
-      <description>
-        <![CDATA[<h1>望文生义 · 成语辨析小测</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          <p>成语最怕「望文生义」。小测随机抽一个成语，从「原意」与常见的「易错点」中二选一——小心，错误选项往往就是你第一反应想选的那个。题库共 315 条，答对/答错即时反馈，换题无刷新。</p>
-<p>独立小测页面可以随时打开：</p>
-<a href="https://kuqilin.github.io/wang-wen-sheng-yi/quiz.html" title="望文生义 · 成语辨析小测" target="_blank">望文生义 · 成语辨析小测</a>
-<h2 id="内嵌版直接在文章里玩">
-<a class="header-anchor" href="#%e5%86%85%e5%b5%8c%e7%89%88%e7%9b%b4%e6%8e%a5%e5%9c%a8%e6%96%87%e7%ab%a0%e9%87%8c%e7%8e%a9"></a>
-内嵌版：直接在文章里玩
-</h2><p>以下小测直接嵌在正文里，和博客共用视觉与深浅色模式，手机上也能自适应宽度正常玩。</p>
-<style>
-.wq-quiz { max-width: 560px; margin: 24px auto; text-align: center; padding: 28px 24px 24px; border: 1px solid #99c2cc; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px rgba(25,118,140,.10); font-family: inherit; color: #24292e; }
-.wq-quiz .wq-badge { font-size: 13px; letter-spacing: 2px; color: #408d9f; margin-bottom: 14px; }
-.wq-quiz .wq-idiom { font-size: 44px; font-weight: 700; color: #24292e; margin-bottom: 4px; line-height: 1.3; }
-.wq-quiz .wq-question { font-size: 15px; color: #7d7d7d; margin-bottom: 22px; }
-.wq-quiz .wq-options { display: flex; flex-direction: column; gap: 12px; }
-.wq-quiz button.wq-opt { display: block; width: 100%; font-family: inherit; font-size: 16px; line-height: 1.7; text-align: left; padding: 12px 16px; border: 2px solid #99c2cc; border-radius: 10px; background: #fff; color: #24292e; cursor: pointer; transition: transform .08s, border-color .15s, background .15s; box-shadow: none; }
-.wq-quiz button.wq-opt:hover { border-color: #408d9f; background: #eaf2f5; transform: translateY(-1px); }
-.wq-quiz button.wq-opt:disabled { cursor: default; transform: none; }
-.wq-quiz button.wq-opt.wq-correct { border-color: #22863a; background: #f0fff4; color: #22863a; }
-.wq-quiz button.wq-opt.wq-wrong { border-color: #d73a49; background: #ffeef0; color: #d73a49; }
-.wq-quiz button.wq-opt.wq-dim { opacity: .55; }
-.wq-quiz .wq-feedback { margin-top: 18px; font-size: 15px; min-height: 24px; color: #7d7d7d; }
-.wq-quiz .wq-feedback.wq-ok { color: #22863a; }
-.wq-quiz .wq-feedback.wq-bad { color: #d73a49; }
-.wq-quiz button.wq-next { margin-top: 16px; font-family: inherit; font-size: 16px; padding: 10px 32px; border: none; border-radius: 10px; background: #19768c; color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(25,118,140,.35); }
-.wq-quiz button.wq-next:hover { background: #00677f; }
-.wq-quiz button.wq-next[hidden] { display: none; }
-.wq-quiz .wq-count { margin-top: 18px; font-size: 12px; color: #73abb9; }
-@keyframes wqFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.wq-quiz button.wq-opt { animation: wqFadeUp .22s ease; }
-.wq-quiz .wq-idiom.wq-flash { animation: wqFadeUp .3s ease; }
-@keyframes wqPop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
-.wq-quiz .wq-feedback.wq-ok, .wq-quiz .wq-feedback.wq-bad { animation: wqPop .3s ease; }
-/* 深色模式：跟随主题 html[data-theme="dark"] */
-html[data-theme="dark"] .wq-quiz { background: #272b30; border-color: #3e7f92; color: #c9d1d9; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-html[data-theme="dark"] .wq-quiz .wq-badge { color: #6db7c7; }
-html[data-theme="dark"] .wq-quiz .wq-idiom { color: #e6edf3; }
-html[data-theme="dark"] .wq-quiz .wq-question { color: #8b949e; }
-html[data-theme="dark"] .wq-quiz button.wq-opt { border-color: #3e7f92; background: #272b30; color: #c9d1d9; }
-html[data-theme="dark"] .wq-quiz button.wq-opt:hover { border-color: #6db7c7; background: rgba(64,141,159,.18); }
-html[data-theme="dark"] .wq-quiz button.wq-opt.wq-correct { border-color: #7ee787; background: rgba(46,160,67,.18); color: #7ee787; }
-html[data-theme="dark"] .wq-quiz button.wq-opt.wq-wrong { border-color: #ff7b72; background: rgba(248,81,73,.16); color: #ff7b72; }
-html[data-theme="dark"] .wq-quiz .wq-feedback { color: #8b949e; }
-html[data-theme="dark"] .wq-quiz .wq-feedback.wq-ok { color: #7ee787; }
-html[data-theme="dark"] .wq-quiz .wq-feedback.wq-bad { color: #ff7b72; }
-html[data-theme="dark"] .wq-quiz button.wq-next { background: #2b93ab; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
-html[data-theme="dark"] .wq-quiz button.wq-next:hover { background: #19768c; }
-html[data-theme="dark"] .wq-quiz .wq-count { color: #6db7c7; }
-</style>
-<div class="wq-quiz">
-<div class="wq-badge">🧐 望文生义 · 成语释义二选一</div>
-<div class="wq-idiom" id="wq-idiom"></div>
-<div class="wq-question">下列选项中，哪一个是这个成语的正确释义？</div>
-<div class="wq-options" id="wq-options"></div>
-<div class="wq-feedback" id="wq-feedback"></div>
-<button class="wq-next" id="wq-next" hidden>下一题 ➡️</button>
-<div class="wq-count" id="wq-count"></div>
-</div>
-<script>
-(function () {
-  if (!document.getElementById("wq-idiom")) return;
-  const idiomEl = document.getElementById("wq-idiom");
-  const box = document.getElementById("wq-options");
-  const feedback = document.getElementById("wq-feedback");
-  const next = document.getElementById("wq-next");
-  const countEl = document.getElementById("wq-count");
-
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  // 连续两次不抽同一题
-  let last = null;
-  function pick(DATA) {
-    let e;
-    do {
-      e = DATA[Math.floor(Math.random() * DATA.length)];
-    } while (e === last && DATA.length > 1);
-    last = e;
-    return e;
-  }
-
-  const goodEmojis = ["👍", "🎉", "🌟", "💯", "🏆", "👏"];
-  const badEmojis = ["😅", "🤔", "💡", "🙈"];
-  function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
-
-  fetch("/wang-wen-sheng-yi/wang-wen-sheng-yi.json", { cache: "no-store" })
-    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(data => {
-      const usable = data.filter(
-        e => e["成语"] && e["原意"] && e["易错点"] && e["原意"] !== e["易错点"]
-      );
-      if (!usable.length) {
-        idiomEl.textContent = "📭 题库为空";
-        countEl.textContent = "JSON 里没有可出的题（每条需含 成语/原意/易错点，且原意不等于易错点）。";
-        return;
-      }
-      countEl.textContent = "📚 题库共 " + data.length + " 条，可出题 " + usable.length + " 条";
-
-      function renderQuestion() {
-        const entry = pick(usable);
-        idiomEl.textContent = entry["成语"];
-        idiomEl.classList.remove("wq-flash");
-        void idiomEl.offsetWidth;
-        idiomEl.classList.add("wq-flash");
-
-        box.innerHTML = "";
-        feedback.className = "wq-feedback";
-        feedback.textContent = "";
-        next.hidden = true;
-
-        const options = shuffle([
-          { text: entry["原意"], correct: true },
-          { text: entry["易错点"], correct: false },
-        ]);
-
-        let answered = false;
-        for (const opt of options) {
-          const btn = document.createElement("button");
-          btn.className = "wq-opt";
-          btn.textContent = opt.text;
-          btn.dataset.correct = opt.correct ? "true" : "false";
-          btn.addEventListener("click", () => {
-            if (answered) return;
-            answered = true;
-            for (const b of box.children) b.disabled = true;
-            for (const b of box.children) {
-              if (b.dataset.correct === "true") b.classList.add("wq-correct");
-            }
-            if (opt.correct) {
-              feedback.className = "wq-feedback wq-ok";
-              feedback.textContent = rand(goodEmojis) + " 回答正确！";
-            } else {
-              btn.classList.add("wq-wrong");
-              for (const b of box.children) {
-                if (b !== btn && b.dataset.correct !== "true") b.classList.add("wq-dim");
-              }
-              feedback.className = "wq-feedback wq-bad";
-              feedback.textContent = rand(badEmojis) + " 回答错误，选错了释义。";
-            }
-            next.hidden = false;
-          });
-          box.appendChild(btn);
-        }
-      }
-
-      next.addEventListener("click", renderQuestion);
-      renderQuestion();
-    })
-    .catch(err => {
-      idiomEl.textContent = "❌ 题库加载失败";
-      countEl.textContent = "错误：" + err.message;
-    });
-})();
-</script>
-<p>内嵌版直接复用独立页面同款逻辑（随机抽题、防连抽、即时判题、前端换题），数据从站点根目录的 <code>/wang-wen-sheng-yi/wang-wen-sheng-yi.json</code> 实时加载，改题库后无需清缓存。</p>
-<h2 id="内嵌网页版独立页面嵌入">
-<a class="header-anchor" href="#%e5%86%85%e5%b5%8c%e7%bd%91%e9%a1%b5%e7%89%88%e7%8b%ac%e7%ab%8b%e9%a1%b5%e9%9d%a2%e5%b5%8c%e5%85%a5"></a>
-内嵌网页版：独立页面嵌入
-</h2><p>把独立的 <code>quiz.html</code> 页面以 iframe 形式嵌进来，外观是「页面套页面」，自带整页背景色与居中卡片，左上角有「首页」按钮、右上角有「关于」按钮：</p>
-<iframe src="/wang-wen-sheng-yi/quiz.html" loading="lazy" title="望文生义成语小测" style="width:100%;height:600px;border:1px solid #99c2cc;border-radius:12px;background:#fff;"></iframe>
-<blockquote>
-<p><strong>注意：这个版本不适合手机等小屏幕。</strong> 独立页面按桌面卡片设计（卡片固定 560px 宽、iframe 固定 600px 高，还有固定在角落的按钮），在小屏上会被挤压甚至溢出，体验很差。手机访问请用上面的<strong>内嵌版</strong>（自适应宽度），或直接打开外链的独立小测页面。</p>
-</blockquote>
-
-        
-        <hr><p>本文2026-08-16首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-16</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>望文生义 · 成语辨析小测</title>
-      <link>https://www.kuqilin.top/zh-tw/post/wang-wen-sheng-yi-1/</link>
-      <pubDate>Sun, 16 Aug 2026 11:22:15 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/wang-wen-sheng-yi-1/</guid>
-      <description>
-        <![CDATA[<h1>望文生义 · 成语辨析小测</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          <p>成语最怕「望文生义」。小测随机抽一个成语，从「原意」与常见的「易错点」中二选一——小心，错误选项往往就是你第一反应想选的那个。题库共 315 条，答对/答错即时反馈，换题无刷新。</p>
-<p>独立小测页面可以随时打开：</p>
-<a href="https://kuqilin.github.io/wang-wen-sheng-yi/quiz.html" title="望文生义 · 成语辨析小测" target="_blank">望文生义 · 成语辨析小测</a>
-<h2 id="内嵌版直接在文章里玩">
-<a class="header-anchor" href="#%e5%86%85%e5%b5%8c%e7%89%88%e7%9b%b4%e6%8e%a5%e5%9c%a8%e6%96%87%e7%ab%a0%e9%87%8c%e7%8e%a9"></a>
-内嵌版：直接在文章里玩
-</h2><p>以下小测直接嵌在正文里，和博客共用视觉与深浅色模式，手机上也能自适应宽度正常玩。</p>
-<style>
-.wq-quiz { max-width: 560px; margin: 24px auto; text-align: center; padding: 28px 24px 24px; border: 1px solid #99c2cc; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px rgba(25,118,140,.10); font-family: inherit; color: #24292e; }
-.wq-quiz .wq-badge { font-size: 13px; letter-spacing: 2px; color: #408d9f; margin-bottom: 14px; }
-.wq-quiz .wq-idiom { font-size: 44px; font-weight: 700; color: #24292e; margin-bottom: 4px; line-height: 1.3; }
-.wq-quiz .wq-question { font-size: 15px; color: #7d7d7d; margin-bottom: 22px; }
-.wq-quiz .wq-options { display: flex; flex-direction: column; gap: 12px; }
-.wq-quiz button.wq-opt { display: block; width: 100%; font-family: inherit; font-size: 16px; line-height: 1.7; text-align: left; padding: 12px 16px; border: 2px solid #99c2cc; border-radius: 10px; background: #fff; color: #24292e; cursor: pointer; transition: transform .08s, border-color .15s, background .15s; box-shadow: none; }
-.wq-quiz button.wq-opt:hover { border-color: #408d9f; background: #eaf2f5; transform: translateY(-1px); }
-.wq-quiz button.wq-opt:disabled { cursor: default; transform: none; }
-.wq-quiz button.wq-opt.wq-correct { border-color: #22863a; background: #f0fff4; color: #22863a; }
-.wq-quiz button.wq-opt.wq-wrong { border-color: #d73a49; background: #ffeef0; color: #d73a49; }
-.wq-quiz button.wq-opt.wq-dim { opacity: .55; }
-.wq-quiz .wq-feedback { margin-top: 18px; font-size: 15px; min-height: 24px; color: #7d7d7d; }
-.wq-quiz .wq-feedback.wq-ok { color: #22863a; }
-.wq-quiz .wq-feedback.wq-bad { color: #d73a49; }
-.wq-quiz button.wq-next { margin-top: 16px; font-family: inherit; font-size: 16px; padding: 10px 32px; border: none; border-radius: 10px; background: #19768c; color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(25,118,140,.35); }
-.wq-quiz button.wq-next:hover { background: #00677f; }
-.wq-quiz button.wq-next[hidden] { display: none; }
-.wq-quiz .wq-count { margin-top: 18px; font-size: 12px; color: #73abb9; }
-@keyframes wqFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-.wq-quiz button.wq-opt { animation: wqFadeUp .22s ease; }
-.wq-quiz .wq-idiom.wq-flash { animation: wqFadeUp .3s ease; }
-@keyframes wqPop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
-.wq-quiz .wq-feedback.wq-ok, .wq-quiz .wq-feedback.wq-bad { animation: wqPop .3s ease; }
-/* 深色模式：跟随主题 html[data-theme="dark"] */
-html[data-theme="dark"] .wq-quiz { background: #272b30; border-color: #3e7f92; color: #c9d1d9; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-html[data-theme="dark"] .wq-quiz .wq-badge { color: #6db7c7; }
-html[data-theme="dark"] .wq-quiz .wq-idiom { color: #e6edf3; }
-html[data-theme="dark"] .wq-quiz .wq-question { color: #8b949e; }
-html[data-theme="dark"] .wq-quiz button.wq-opt { border-color: #3e7f92; background: #272b30; color: #c9d1d9; }
-html[data-theme="dark"] .wq-quiz button.wq-opt:hover { border-color: #6db7c7; background: rgba(64,141,159,.18); }
-html[data-theme="dark"] .wq-quiz button.wq-opt.wq-correct { border-color: #7ee787; background: rgba(46,160,67,.18); color: #7ee787; }
-html[data-theme="dark"] .wq-quiz button.wq-opt.wq-wrong { border-color: #ff7b72; background: rgba(248,81,73,.16); color: #ff7b72; }
-html[data-theme="dark"] .wq-quiz .wq-feedback { color: #8b949e; }
-html[data-theme="dark"] .wq-quiz .wq-feedback.wq-ok { color: #7ee787; }
-html[data-theme="dark"] .wq-quiz .wq-feedback.wq-bad { color: #ff7b72; }
-html[data-theme="dark"] .wq-quiz button.wq-next { background: #2b93ab; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
-html[data-theme="dark"] .wq-quiz button.wq-next:hover { background: #19768c; }
-html[data-theme="dark"] .wq-quiz .wq-count { color: #6db7c7; }
-</style>
-<div class="wq-quiz">
-<div class="wq-badge">🧐 望文生义 · 成语释义二选一</div>
-<div class="wq-idiom" id="wq-idiom"></div>
-<div class="wq-question">下列选项中，哪一个是这个成语的正确释义？</div>
-<div class="wq-options" id="wq-options"></div>
-<div class="wq-feedback" id="wq-feedback"></div>
-<button class="wq-next" id="wq-next" hidden>下一题 ➡️</button>
-<div class="wq-count" id="wq-count"></div>
-</div>
-<script>
-(function () {
-  if (!document.getElementById("wq-idiom")) return;
-  const idiomEl = document.getElementById("wq-idiom");
-  const box = document.getElementById("wq-options");
-  const feedback = document.getElementById("wq-feedback");
-  const next = document.getElementById("wq-next");
-  const countEl = document.getElementById("wq-count");
-
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  // 连续两次不抽同一题
-  let last = null;
-  function pick(DATA) {
-    let e;
-    do {
-      e = DATA[Math.floor(Math.random() * DATA.length)];
-    } while (e === last && DATA.length > 1);
-    last = e;
-    return e;
-  }
-
-  const goodEmojis = ["👍", "🎉", "🌟", "💯", "🏆", "👏"];
-  const badEmojis = ["😅", "🤔", "💡", "🙈"];
-  function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
-
-  fetch("/wang-wen-sheng-yi/wang-wen-sheng-yi.json", { cache: "no-store" })
-    .then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-    .then(data => {
-      const usable = data.filter(
-        e => e["成语"] && e["原意"] && e["易错点"] && e["原意"] !== e["易错点"]
-      );
-      if (!usable.length) {
-        idiomEl.textContent = "📭 题库为空";
-        countEl.textContent = "JSON 里没有可出的题（每条需含 成语/原意/易错点，且原意不等于易错点）。";
-        return;
-      }
-      countEl.textContent = "📚 题库共 " + data.length + " 条，可出题 " + usable.length + " 条";
-
-      function renderQuestion() {
-        const entry = pick(usable);
-        idiomEl.textContent = entry["成语"];
-        idiomEl.classList.remove("wq-flash");
-        void idiomEl.offsetWidth;
-        idiomEl.classList.add("wq-flash");
-
-        box.innerHTML = "";
-        feedback.className = "wq-feedback";
-        feedback.textContent = "";
-        next.hidden = true;
-
-        const options = shuffle([
-          { text: entry["原意"], correct: true },
-          { text: entry["易错点"], correct: false },
-        ]);
-
-        let answered = false;
-        for (const opt of options) {
-          const btn = document.createElement("button");
-          btn.className = "wq-opt";
-          btn.textContent = opt.text;
-          btn.dataset.correct = opt.correct ? "true" : "false";
-          btn.addEventListener("click", () => {
-            if (answered) return;
-            answered = true;
-            for (const b of box.children) b.disabled = true;
-            for (const b of box.children) {
-              if (b.dataset.correct === "true") b.classList.add("wq-correct");
-            }
-            if (opt.correct) {
-              feedback.className = "wq-feedback wq-ok";
-              feedback.innerHTML = rand(goodEmojis) + " 回答正确！<br>🔎参见原书编号 " + entry["编号"];
-            } else {
-              btn.classList.add("wq-wrong");
-              for (const b of box.children) {
-                if (b !== btn && b.dataset.correct !== "true") b.classList.add("wq-dim");
-              }
-              feedback.className = "wq-feedback wq-bad";
-              feedback.innerHTML = rand(badEmojis) + " 回答错误，选错了释义。<br>🔎参见原书编号 " + entry["编号"];
-            }
-            next.hidden = false;
-          });
-          box.appendChild(btn);
-        }
-      }
-
-      next.addEventListener("click", renderQuestion);
-      renderQuestion();
-    })
-    .catch(err => {
-      idiomEl.textContent = "❌ 题库加载失败";
-      countEl.textContent = "错误：" + err.message;
-    });
-})();
-</script>
-<p>内嵌版直接复用独立页面同款逻辑（随机抽题、防连抽、即时判题、前端换题），数据从站点根目录的 <code>/wang-wen-sheng-yi/wang-wen-sheng-yi.json</code> 实时加载，改题库后无需清缓存。</p>
-<h2 id="内嵌网页版独立页面嵌入">
-<a class="header-anchor" href="#%e5%86%85%e5%b5%8c%e7%bd%91%e9%a1%b5%e7%89%88%e7%8b%ac%e7%ab%8b%e9%a1%b5%e9%9d%a2%e5%b5%8c%e5%85%a5"></a>
-内嵌网页版：独立页面嵌入
-</h2>
-  <blockquote class="alert-blockquote important">
-    <p class="alert-heading">
-      Important
-    </p>
-    <p><p><strong>这个版本不适合手机等小屏幕。</strong> 独立页面按桌面卡片设计（卡片固定 560px 宽、iframe 固定 600px 高，还有固定在角落的按钮），在小屏上会被挤压甚至溢出，体验很差。手机访问请用上面的<strong>内嵌版</strong>（自适应宽度），或直接打开外链的独立小测页面。</p></p>
-  </blockquote>
-
-<p>把独立的页面以 iframe 形式嵌进来，外观是「页面套页面」，自带整页背景色与居中卡片，左上角有「首页」按钮、右上角有「关于」按钮。</p>
-<p><strong>释义二选一：</strong></p>
-<iframe src="/wang-wen-sheng-yi/quiz.html" loading="lazy" title="望文生义成语小测" style="width:100%;height:600px;border:1px solid #99c2cc;border-radius:12px;background:#fff;"></iframe>
-
-        
-        <hr><p>本文2026-08-16首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-16</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>望文生义 · 成语用法辨析</title>
-      <link>https://www.kuqilin.top/zh-tw/post/wang-wen-sheng-yi-2/</link>
-      <pubDate>Sun, 16 Aug 2026 11:43:32 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/wang-wen-sheng-yi-2/</guid>
-      <description>
-        <![CDATA[<h1>望文生义 · 成语用法辨析</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          <p>释义认得，实战才是真考验。小测随机抽一个成语，给你两句含成语的句子，判断哪句用得<strong>正确</strong>——答完还会给出原意与易错点解析，并标注原书编号。答对/答错即时反馈，换题无刷新。</p>
-<p>独立小测页面可以随时打开：</p>
-<a href="https://kuqilin.github.io/wang-wen-sheng-yi/quiz1.html" title="成语用法辨析 · 二选一" target="_blank">成语用法辨析 · 二选一</a>
-<h2 id="内嵌版直接在文章里玩">
-<a class="header-anchor" href="#%e5%86%85%e5%b5%8c%e7%89%88%e7%9b%b4%e6%8e%a5%e5%9c%a8%e6%96%87%e7%ab%a0%e9%87%8c%e7%8e%a9"></a>
-内嵌版：直接在文章里玩
-</h2><p>以下小测直接嵌在正文里，和博客共用视觉与深浅色模式，手机上也能自适应宽度正常玩。</p>
-<style>
-@keyframes wqFadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-@keyframes wqPop { 0% { transform: scale(.5); opacity: 0; } 60% { transform: scale(1.2); } 100% { transform: scale(1); opacity: 1; } }
-.wq2-quiz { max-width: 560px; margin: 24px auto; text-align: center; padding: 28px 24px 24px; border: 1px solid #99c2cc; border-radius: 14px; background: #fff; box-shadow: 0 10px 24px rgba(25,118,140,.10); font-family: inherit; color: #24292e; }
-.wq2-quiz .wq2-badge { font-size: 13px; letter-spacing: 2px; color: #408d9f; margin-bottom: 14px; }
-.wq2-quiz .wq2-idiom { font-size: 44px; font-weight: 700; color: #24292e; margin-bottom: 4px; line-height: 1.3; }
-.wq2-quiz .wq2-question { font-size: 15px; color: #7d7d7d; margin-bottom: 22px; }
-.wq2-quiz .wq2-options { display: flex; flex-direction: column; gap: 12px; }
-.wq2-quiz button.wq2-opt { display: block; width: 100%; font-family: inherit; font-size: 15px; line-height: 1.8; text-align: left; padding: 12px 16px; border: 2px solid #99c2cc; border-radius: 10px; background: #fff; color: #24292e; cursor: pointer; transition: transform .08s, border-color .15s, background .15s; box-shadow: none; }
-.wq2-quiz button.wq2-opt:hover { border-color: #408d9f; background: #eaf2f5; transform: translateY(-1px); }
-.wq2-quiz button.wq2-opt:disabled { cursor: default; transform: none; }
-.wq2-quiz button.wq2-opt.wq2-correct { border-color: #22863a; background: #f0fff4; color: #22863a; }
-.wq2-quiz button.wq2-opt.wq2-wrong { border-color: #d73a49; background: #ffeef0; color: #d73a49; }
-.wq2-quiz button.wq2-opt.wq2-dim { opacity: .55; }
-.wq2-quiz .wq2-feedback { margin-top: 18px; font-size: 15px; min-height: 24px; line-height: 1.8; color: #7d7d7d; }
-.wq2-quiz .wq2-feedback.wq2-ok { color: #22863a; }
-.wq2-quiz .wq2-feedback.wq2-bad { color: #d73a49; }
-.wq2-quiz button.wq2-next { margin-top: 16px; font-family: inherit; font-size: 16px; padding: 10px 32px; border: none; border-radius: 10px; background: #19768c; color: #fff; cursor: pointer; box-shadow: 0 4px 12px rgba(25,118,140,.35); }
-.wq2-quiz button.wq2-next:hover { background: #00677f; }
-.wq2-quiz button.wq2-next[hidden] { display: none; }
-.wq2-quiz .wq2-count { margin-top: 18px; font-size: 12px; color: #73abb9; }
-.wq2-quiz .wq2-idiom.wq2-flash { animation: wqFadeUp .3s ease; }
-.wq2-quiz button.wq2-opt { animation: wqFadeUp .22s ease; }
-.wq2-quiz .wq2-feedback.wq2-ok, .wq2-quiz .wq2-feedback.wq2-bad { animation: wqPop .3s ease; }
-/* 深色模式：跟随主题 html[data-theme="dark"] */
-html[data-theme="dark"] .wq2-quiz { background: #272b30; border-color: #3e7f92; color: #c9d1d9; box-shadow: 0 10px 24px rgba(0,0,0,.35); }
-html[data-theme="dark"] .wq2-quiz .wq2-badge { color: #6db7c7; }
-html[data-theme="dark"] .wq2-quiz .wq2-idiom { color: #e6edf3; }
-html[data-theme="dark"] .wq2-quiz .wq2-question { color: #8b949e; }
-html[data-theme="dark"] .wq2-quiz button.wq2-opt { border-color: #3e7f92; background: #272b30; color: #c9d1d9; }
-html[data-theme="dark"] .wq2-quiz button.wq2-opt:hover { border-color: #6db7c7; background: rgba(64,141,159,.18); }
-html[data-theme="dark"] .wq2-quiz button.wq2-opt.wq2-correct { border-color: #7ee787; background: rgba(46,160,67,.18); color: #7ee787; }
-html[data-theme="dark"] .wq2-quiz button.wq2-opt.wq2-wrong { border-color: #ff7b72; background: rgba(248,81,73,.16); color: #ff7b72; }
-html[data-theme="dark"] .wq2-quiz .wq2-feedback { color: #8b949e; }
-html[data-theme="dark"] .wq2-quiz .wq2-feedback.wq2-ok { color: #7ee787; }
-html[data-theme="dark"] .wq2-quiz .wq2-feedback.wq2-bad { color: #ff7b72; }
-html[data-theme="dark"] .wq2-quiz button.wq2-next { background: #2b93ab; box-shadow: 0 4px 12px rgba(0,0,0,.35); }
-html[data-theme="dark"] .wq2-quiz button.wq2-next:hover { background: #19768c; }
-html[data-theme="dark"] .wq2-quiz .wq2-count { color: #6db7c7; }
-</style>
-<div class="wq2-quiz">
-<div class="wq2-badge">📝 成语用法辨析 · 二选一</div>
-<div class="wq2-idiom" id="wq2-idiom"></div>
-<div class="wq2-question">下面哪个句子中，这个成语使用得<strong>正确</strong>？</div>
-<div class="wq2-options" id="wq2-options"></div>
-<div class="wq2-feedback" id="wq2-feedback"></div>
-<button class="wq2-next" id="wq2-next" hidden>下一题 ➡️</button>
-<div class="wq2-count" id="wq2-count"></div>
-</div>
-<script>
-(async function () {
-  if (!document.getElementById("wq2-idiom")) return;
-  const idiomEl = document.getElementById("wq2-idiom");
-  const box = document.getElementById("wq2-options");
-  const feedback = document.getElementById("wq2-feedback");
-  const next = document.getElementById("wq2-next");
-  const countEl = document.getElementById("wq2-count");
-
-  function shuffle(a) {
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  // 连续两次不抽同一题
-  let last = null;
-  function pick(DATA) {
-    let e;
-    do {
-      e = DATA[Math.floor(Math.random() * DATA.length)];
-    } while (e === last && DATA.length > 1);
-    last = e;
-    return e;
-  }
-
-  const goodEmojis = ["👍", "🎉", "🌟", "💯", "🏆", "👏"];
-  const badEmojis = ["😅", "🤔", "💡", "🙈"];
-  function rand(a) { return a[Math.floor(Math.random() * a.length)]; }
-
-  // 1. 解析数据（原意/易错点），加载失败不影响出题
-  let legacyMap = {};
-  try {
-    const respLegacy = await fetch("/wang-wen-sheng-yi/wang-wen-sheng-yi.json", { cache: "no-store" });
-    if (respLegacy.ok) {
-      const legacyData = await respLegacy.json();
-      legacyData.forEach(item => {
-        if (item["成语"]) {
-          legacyMap[item["成语"]] = {
-            原意: item["原意"] || "",
-            易错点: item["易错点"] || ""
-          };
-        }
-      });
-    }
-  } catch (e) {
-    // 忽略：没有解析也能出题
-  }
-
-  // 2. 题目数据
-  let data;
-  try {
-    const resp = await fetch("/wang-wen-sheng-yi/wang-wen-sheng-yi-quiz.json", { cache: "no-store" });
-    if (!resp.ok) throw new Error("HTTP " + resp.status);
-    data = await resp.json();
-  } catch (err) {
-    idiomEl.textContent = "❌ 题库加载失败";
-    countEl.textContent = "错误：" + err.message;
-    return;
-  }
-
-  const usable = data.filter(
-    e => e["编号"] && e["成语"] && e["正确"] && e["错误"] && e["正确"] !== e["错误"]
-  );
-  if (!usable.length) {
-    idiomEl.textContent = "📭 题库为空";
-    countEl.textContent = "JSON 里没有可出的题（每条需含 编号/成语/正确/错误，且正确不等于错误）。";
-    return;
-  }
-  countEl.textContent = "📚 题库共 " + data.length + " 条，可出题 " + usable.length + " 条";
-
-  function renderQuestion() {
-    const entry = pick(usable);
-    idiomEl.textContent = entry["成语"];
-    idiomEl.classList.remove("wq2-flash");
-    void idiomEl.offsetWidth;
-    idiomEl.classList.add("wq2-flash");
-
-    box.innerHTML = "";
-    feedback.className = "wq2-feedback";
-    feedback.textContent = "";
-    next.hidden = true;
-
-    const options = shuffle([
-      { text: entry["正确"], correct: true },
-      { text: entry["错误"], correct: false },
-    ]);
-
-    const legacy = legacyMap[entry["成语"]] || {};
-    const 原意 = legacy["原意"] || "";
-    const 易错点 = legacy["易错点"] || "";
-    const 编号 = entry["编号"] || "";
-
-    let answered = false;
-    for (const opt of options) {
-      const btn = document.createElement("button");
-      btn.className = "wq2-opt";
-      btn.innerHTML = opt.text;
-      btn.dataset.correct = opt.correct ? "true" : "false";
-      btn.addEventListener("click", () => {
-        if (answered) return;
-        answered = true;
-        for (const b of box.children) b.disabled = true;
-        for (const b of box.children) {
-          if (b.dataset.correct === "true") b.classList.add("wq2-correct");
-        }
-        let analysis = "";
-        if (原意 || 易错点) {
-          analysis = "<br>📝 解析：" + (原意 || "（无原意）") + "<br>⚠️ 易错点：" + (易错点 || "（无易错点）");
-        }
-        analysis += "<br>🔎 参见原书编号 " + 编号;
-        if (opt.correct) {
-          feedback.className = "wq2-feedback wq2-ok";
-          feedback.innerHTML = rand(goodEmojis) + " 回答正确！" + analysis;
-        } else {
-          btn.classList.add("wq2-wrong");
-          for (const b of box.children) {
-            if (b !== btn && b.dataset.correct !== "true") b.classList.add("wq2-dim");
-          }
-          feedback.className = "wq2-feedback wq2-bad";
-          feedback.innerHTML = rand(badEmojis) + " 回答错误，选错了用法。" + analysis;
-        }
-        next.hidden = false;
-      });
-      box.appendChild(btn);
-    }
-  }
-
-  next.addEventListener("click", renderQuestion);
-  renderQuestion();
-})();
-</script>
-<p>本小测与《望文生义 · 成语辨析小测》共用解析数据（原意/易错点），答对答错都会给出解析与原书编号，支持深浅色模式。</p>
-<h2 id="内嵌网页版独立页面嵌入">
-<a class="header-anchor" href="#%e5%86%85%e5%b5%8c%e7%bd%91%e9%a1%b5%e7%89%88%e7%8b%ac%e7%ab%8b%e9%a1%b5%e9%9d%a2%e5%b5%8c%e5%85%a5"></a>
-内嵌网页版：独立页面嵌入
-</h2>
-  <blockquote class="alert-blockquote important">
-    <p class="alert-heading">
-      Important
-    </p>
-    <p><p><strong>这个版本不适合手机等小屏幕。</strong> 独立页面按桌面卡片设计（卡片固定 560px 宽、iframe 固定 600px 高，还有固定在角落的按钮），在小屏上会被挤压甚至溢出，体验很差。手机访问请用上面的<strong>内嵌版</strong>（自适应宽度），或直接打开外链的独立小测页面。</p></p>
-  </blockquote>
-
-<p>把独立的 <code>quiz1.html</code> 页面以 iframe 形式嵌进来，外观是「页面套页面」，自带整页背景色与居中卡片，左上角有「首页」按钮、右上角有「关于」按钮：</p>
-<iframe src="/wang-wen-sheng-yi/quiz1.html" loading="lazy" title="成语用法辨析小测" style="width:100%;height:600px;border:1px solid #99c2cc;border-radius:12px;background:#fff;"></iframe>
-
-        
-        <hr><p>本文2026-08-16首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-16</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
       
     </item>
     

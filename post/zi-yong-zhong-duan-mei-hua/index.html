@@ -156,7 +156,7 @@
           <span id="nav-language-btn" class="nav-icon" style="padding: 0 20px 0 0"></span>
           <span id="selected-lang">简体中文</span>
         </div>
-        <ul class="select-items" id="select-items" role="listbox" aria-label="Languages"><li data-value="zh-cn" role="option" class="selected" aria-selected="true" >简体中文</li></ul>
+        <ul class="select-items" id="select-items" role="listbox" aria-label="Languages"><li data-value="zh-cn" role="option" class="selected" aria-selected="true" >简体中文</li><li data-value="yue" role="option" aria-selected="false" >粵語</li><li data-value="zh-tw" role="option" aria-selected="false" >繁體中文</li><li data-value="en" role="option" aria-selected="false" >English</li></ul>
       </div>
       <script>
         var selectSelected = document.getElementById("select-selected");
@@ -172,7 +172,7 @@
 
         selectOptions.forEach((item) => {
           item.addEventListener("click", () => {
-            const langMap = {};selectedLang.textContent = item.textContent;
+            const langMap = {};langMap['yue'] = '\/yue\/post\/zi-yong-zhong-duan-mei-hua\/';langMap['zh-tw'] = '\/zh-tw\/post\/zi-yong-zhong-duan-mei-hua\/';langMap['en'] = '\/en\/post\/zi-yong-zhong-duan-mei-hua\/';selectedLang.textContent = item.textContent;
             selectItems.classList.remove("show");
             selectOptions.forEach((option) => {
               option.classList.remove("selected");
@@ -218,13 +218,13 @@
 <div class="sidebar-toc-wrapper toc-div-class">
   <nav id="TableOfContents">
   <ul>
-    <li><a href="#安装并配置zsh">安装并配置<code>zsh</code></a>
+    <li><a href="#安装并配置-zsh">安装并配置 zsh</a>
       <ul>
-        <li><a href="#安装zsh">安装<code>zsh</code></a></li>
-        <li><a href="#配置zsh">配置<code>zsh</code></a></li>
+        <li><a href="#安装-zsh">安装 zsh</a></li>
+        <li><a href="#配置-zsh">配置 zsh</a></li>
       </ul>
     </li>
-    <li><a href="#安装-oh-my-zsh">安装 Oh-My-Zsh</a></li>
+    <li><a href="#安装-oh-my-zsh">安装 Oh My Zsh</a></li>
     <li><a href="#安装主题">安装主题</a>
       <ul>
         <li><a href="#下载-p10k">下载 p10k</a></li>
@@ -325,13 +325,13 @@
       >
         <p>AI 总结：记录在 Linux 上安装并配置 zsh、Oh My Zsh、Powerlevel10k 主题及常用插件的自用终端美化流程。</p>
       </blockquote>
-    </div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><h2 id="安装并配置zsh">
-<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%aezsh"></a>
-安装并配置<code>zsh</code>
+    </div><div class="hr-line"></div><div class="e-content article-entry" itemprop="articleBody"><h2 id="安装并配置-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%ae-zsh"></a>
+安装并配置 zsh
 </h2><p>这里只介绍我用过的系统的安装方法</p>
-<h3 id="安装zsh">
-<a class="header-anchor" href="#%e5%ae%89%e8%a3%85zsh"></a>
-安装<code>zsh</code>
+<h3 id="安装-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85-zsh"></a>
+安装 zsh
 </h3><ul>
 <li>Debian 系：</li>
 </ul>
@@ -342,9 +342,9 @@
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo pacman -S zsh
 </span></span></code></pre></div><p>或者（如果有<code>yay</code>）：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">yay -S zsh
-</span></span></code></pre></div><h3 id="配置zsh">
-<a class="header-anchor" href="#%e9%85%8d%e7%bd%aezsh"></a>
-配置<code>zsh</code>
+</span></span></code></pre></div><h3 id="配置-zsh">
+<a class="header-anchor" href="#%e9%85%8d%e7%bd%ae-zsh"></a>
+配置 zsh
 </h3><p>安装完成后，切换当前的 shell 为<code>zsh</code><br>
 首先使用</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat /etc/shells
@@ -389,7 +389,7 @@
 </span></span></code></pre></div><p>按下<code>2</code>使用流行配置，先用着，毕竟等会配置 Oh My Zsh 会覆盖这个配置。</p>
 <h2 id="安装-oh-my-zsh">
 <a class="header-anchor" href="#%e5%ae%89%e8%a3%85-oh-my-zsh"></a>
-安装 Oh-My-Zsh
+安装 Oh My Zsh
 </h2><ul>
 <li>使用<code>curl</code>安装</li>
 <li>
@@ -425,9 +425,9 @@
 </ul>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget -O- https://gitee.com/pocmon/mirrors/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
 </span></span></code></pre></div>
-  <blockquote class="alert-blockquote caution">
+  <blockquote class="alert-blockquote important">
     <p class="alert-heading">
-      Caution
+      Important
     </p>
     <p><p>安装需要有 git，如没有，请自行安装。</p></p>
   </blockquote>
@@ -1032,13 +1032,13 @@ git
 <div class="sidebar-toc-wrapper toc-div-class">
   <nav id="TableOfContents">
   <ul>
-    <li><a href="#安装并配置zsh">安装并配置<code>zsh</code></a>
+    <li><a href="#安装并配置-zsh">安装并配置 zsh</a>
       <ul>
-        <li><a href="#安装zsh">安装<code>zsh</code></a></li>
-        <li><a href="#配置zsh">配置<code>zsh</code></a></li>
+        <li><a href="#安装-zsh">安装 zsh</a></li>
+        <li><a href="#配置-zsh">配置 zsh</a></li>
       </ul>
     </li>
-    <li><a href="#安装-oh-my-zsh">安装 Oh-My-Zsh</a></li>
+    <li><a href="#安装-oh-my-zsh">安装 Oh My Zsh</a></li>
     <li><a href="#安装主题">安装主题</a>
       <ul>
         <li><a href="#下载-p10k">下载 p10k</a></li>

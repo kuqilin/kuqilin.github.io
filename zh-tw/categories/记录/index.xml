@@ -12,12 +12,779 @@
     
     <copyright>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</copyright>
     
-    <lastBuildDate>Sat, 26 Sep 2026 14:12:45 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 12:00:41 +0800</lastBuildDate>
     
     
     <atom:link href="https://www.kuqilin.top/zh-tw/categories/%E8%AE%B0%E5%BD%95/index.xml" rel="self" type="application/rss&#43;xml" />
     
 
+    
+      
+    
+
+    <item>
+      <title>自用终端美化</title>
+      <link>https://www.kuqilin.top/zh-tw/post/zi-yong-zhong-duan-mei-hua/</link>
+      <pubDate>Sat, 19 Dec 2026 12:00:41 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/zi-yong-zhong-duan-mei-hua/</guid>
+      <description>
+        <![CDATA[<h1>自用终端美化</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <h2 id="安装并配置-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%ae-zsh"></a>
+安装并配置 zsh
+</h2><p>这里只介绍我用过的系统的安装方法</p>
+<h3 id="安装-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85-zsh"></a>
+安装 zsh
+</h3><ul>
+<li>Debian 系：</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt update <span class="o">&amp;&amp;</span> sudo apt install zsh -y
+</span></span></code></pre></div><ul>
+<li>Arch 系：</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo pacman -S zsh
+</span></span></code></pre></div><p>或者（如果有<code>yay</code>）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">yay -S zsh
+</span></span></code></pre></div><h3 id="配置-zsh">
+<a class="header-anchor" href="#%e9%85%8d%e7%bd%ae-zsh"></a>
+配置 zsh
+</h3><p>安装完成后，切换当前的 shell 为<code>zsh</code><br>
+首先使用</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat /etc/shells
+</span></span></code></pre></div><p>查看可用的终端，输出类似这样</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">% cat /etc/shells
+</span></span><span class="line"><span class="cl"><span class="c1"># /etc/shells: valid login shells</span>
+</span></span><span class="line"><span class="cl">/bin/sh
+</span></span><span class="line"><span class="cl">/usr/bin/sh
+</span></span><span class="line"><span class="cl">/bin/bash
+</span></span><span class="line"><span class="cl">/usr/bin/bash
+</span></span><span class="line"><span class="cl">/bin/rbash
+</span></span><span class="line"><span class="cl">/usr/bin/rbash
+</span></span><span class="line"><span class="cl">/usr/bin/dash
+</span></span><span class="line"><span class="cl">/usr/bin/tmux
+</span></span><span class="line"><span class="cl">/bin/zsh
+</span></span><span class="line"><span class="cl">/usr/bin/zsh
+</span></span></code></pre></div><p>最后面的<code>/bin/zsh</code>就是我们刚才安装的，接下来切换当前的 shell 到 zsh，使用</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chsh -s /bin/zsh
+</span></span></code></pre></div><p>把默认 shell 设为 zsh，接下来会让你输入密码，完成后默认的 shell 就是 zsh 了，需要重新打开一个终端。</p>
+<p>第一次打开 zsh 会进入配置界面，如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">This is the Z Shell configuration function for new users,
+</span></span><span class="line"><span class="cl">zsh-newuser-install.
+</span></span><span class="line"><span class="cl">You are seeing this message because you have no zsh startup files
+</span></span><span class="line"><span class="cl">(the files .zshenv, .zprofile, .zshrc, .zlogin in the directory
+</span></span><span class="line"><span class="cl">~).  This function can help you with a few settings that should
+</span></span><span class="line"><span class="cl">make your use of the shell easier.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">You can:
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(q)  Quit and do nothing.  The function will be run again next time.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(0)  Exit, creating the file ~/.zshrc containing just a comment.
+</span></span><span class="line"><span class="cl">     That will prevent this function being run again.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(1)  Continue to the main menu.
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">(2)  Populate your ~/.zshrc with the configuration recommended
+</span></span><span class="line"><span class="cl">     by the system administrator and exit (you will need to edit
+</span></span><span class="line"><span class="cl">     the file by hand, if so desired).
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">--- Type one of the keys in parentheses ---
+</span></span></code></pre></div><p>按下<code>2</code>使用流行配置，先用着，毕竟等会配置 Oh My Zsh 会覆盖这个配置。</p>
+<h2 id="安装-oh-my-zsh">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85-oh-my-zsh"></a>
+安装 Oh My Zsh
+</h2><ul>
+<li>使用<code>curl</code>安装</li>
+<li>
+<ul>
+<li>GitHub</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><ul>
+<li>
+<ul>
+<li>Gitee（国内镜像）</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><ul>
+<li>使用<code>wget</code>安装</li>
+<li>
+<ul>
+<li>GitHub</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div><ul>
+<li>
+<ul>
+<li>Gitee（国内镜像）</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget -O- https://gitee.com/pocmon/mirrors/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+</span></span></code></pre></div>
+  <blockquote class="alert-blockquote important">
+    <p class="alert-heading">
+      Important
+    </p>
+    <p><p>安装需要有 git，如没有，请自行安装。</p></p>
+  </blockquote>
+
+<p>安装过程如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">% sh -c &#34;$(curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/  
+</span></span><span class="line"><span class="cl">install.sh)&#34;  
+</span></span><span class="line"><span class="cl">Cloning Oh My Zsh...  
+</span></span><span class="line"><span class="cl">remote: Enumerating objects: 2528, done.  
+</span></span><span class="line"><span class="cl">remote: Counting objects: 100% (2528/2528), done.  
+</span></span><span class="line"><span class="cl">remote: Compressing objects: 100% (2242/2242), done.  
+</span></span><span class="line"><span class="cl">remote: Total 2528 (delta 598), reused 1976 (delta 233), pack-reused 0 (from 0)  
+</span></span><span class="line"><span class="cl">Receiving objects: 100% (2528/2528), 3.76 MiB | 1.95 MiB/s, done.  
+</span></span><span class="line"><span class="cl">Resolving deltas: 100% (598/598), done.  
+</span></span><span class="line"><span class="cl">From https://github.com/ohmyzsh/ohmyzsh  
+</span></span><span class="line"><span class="cl">* [new branch]      add-docker-compose-config       -&gt; origin/add-docker-compose-config  
+</span></span><span class="line"><span class="cl">* [new branch]      bugfix/rr-12650-colorize-cless-formatter -&gt; origin/bugfix/rr-12650-colorize-cless-formatter  
+</span></span><span class="line"><span class="cl">* [new branch]      bugfix/rr-13537-aws-profiles-bare-sections -&gt; origin/bugfix/rr-13537-aws-profiles-bare-sections  
+</span></span><span class="line"><span class="cl">* [new branch]      copilot/docker-plugin-load-fix  -&gt; origin/copilot/docker-plugin-load-fix  
+</span></span><span class="line"><span class="cl">* [new branch]      copilot/fix-per-directory-history-regression -&gt; origin/copilot/fix-per-directory-history-regression  
+</span></span><span class="line"><span class="cl">* [new branch]      copilot/research-omz-builtin-function -&gt; origin/copilot/research-omz-builtin-function  
+</span></span><span class="line"><span class="cl">* [new branch]      feat/theme-browser-local        -&gt; origin/feat/theme-browser-local  
+</span></span><span class="line"><span class="cl">* [new branch]      fix/installer-backup-history    -&gt; origin/fix/installer-backup-history  
+</span></span><span class="line"><span class="cl">* [new branch]      fix/keypad-application-mode     -&gt; origin/fix/keypad-application-mode  
+</span></span><span class="line"><span class="cl">* [new branch]      master                          -&gt; origin/master  
+</span></span><span class="line"><span class="cl">* [new branch]      task/rr-14045-omz-plugin-create -&gt; origin/task/rr-14045-omz-plugin-create  
+</span></span><span class="line"><span class="cl">* [new branch]      task/rr-animated-update-banner  -&gt; origin/task/rr-animated-update-banner  
+</span></span><span class="line"><span class="cl">branch &#39;master&#39; set up to track &#39;origin/master&#39;.  
+</span></span><span class="line"><span class="cl">Already on &#39;master&#39;  
+</span></span><span class="line"><span class="cl">/home/orangepi  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">Looking for an existing zsh config...  
+</span></span><span class="line"><span class="cl">Found /home/orangepi/.zshrc.  
+</span></span><span class="line"><span class="cl">The existing .zshrc will be backed up to .zshrc.pre-oh-my-zsh if overwritten.  
+</span></span><span class="line"><span class="cl">Make sure your .zshrc contains the following minimal configuration if you choose not to overwrite it:  
+</span></span><span class="line"><span class="cl">----------------------------------------  
+</span></span><span class="line"><span class="cl">export ZSH=&#34;$HOME/.oh-my-zsh&#34;  
+</span></span><span class="line"><span class="cl">ZSH_THEME=&#34;robbyrussell&#34;  
+</span></span><span class="line"><span class="cl">plugins=(git)  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">source $ZSH/oh-my-zsh.sh  
+</span></span><span class="line"><span class="cl">----------------------------------------  
+</span></span><span class="line"><span class="cl">Do you want to overwrite it with the Oh My Zsh template? [Y/n]↩︎
+</span></span></code></pre></div><p>此处键入回车让 Oh My Zsh 覆盖你的 zsh 配置，接着，会让你将<code>zsh</code>设置为默认 shell，回车后输入密码即可，如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">······
+</span></span><span class="line"><span class="cl">Do you want to overwrite it with the Oh My Zsh template? <span class="o">[</span>Y/n<span class="o">]</span>↩︎
+</span></span><span class="line"><span class="cl">Backing up to /home/orangepi/.zshrc.pre-oh-my-zsh  
+</span></span><span class="line"><span class="cl">Using the Oh My Zsh template file and adding it to /home/orangepi/.zshrc.  
+</span></span><span class="line"><span class="cl">  
+</span></span><span class="line"><span class="cl">Time to change your default shell to zsh:  
+</span></span><span class="line"><span class="cl">Do you want to change your default shell to zsh? <span class="o">[</span>Y/n<span class="o">]</span>↩︎
+</span></span><span class="line"><span class="cl"><span class="o">[</span>sudo<span class="o">]</span> Password <span class="k">for</span> orangepi: ********
+</span></span></code></pre></div><p>随后，便安装成功了，如下：
+<img src="https://image.kuqilin.eu.org/2026/zi-yong-zhong-duan-mei-hua/2026-12-19_14-59-07.png" 
+     alt="oh-my-zsh" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></p>
+<h2 id="安装主题">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e4%b8%bb%e9%a2%98"></a>
+安装主题
+</h2><p>我一直用的主题是 Powerlevel10k，因此这里也只介绍这个主题的安装，其他主题可以自行搜索。</p>
+<h3 id="下载-p10k">
+<a class="header-anchor" href="#%e4%b8%8b%e8%bd%bd-p10k"></a>
+下载 p10k
+</h3><p>这个主题的下载需要用<code>git</code>把主题克隆到 Oh My Zsh 的主题目录，一般是<code>~/.oh-my-zsh/custom/themes/</code>，方式如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://github.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
+</span></span></code></pre></div><p>国内也可以用 Gitee 的镜像进行下载，如下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://gitee.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
+</span></span></code></pre></div><h3 id="安装并配置-p10k">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%ae-p10k"></a>
+安装并配置 p10k
+</h3><p>然后，编辑<code>.zshrc</code>文件，设置主题为<code>p10k</code>。因为安装完 Oh My Zsh 后默认主题为<code>robbyrussell</code>，因此，需要找到下面这一行：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;robbyrussell&#34;</span>
+</span></span></code></pre></div><p>将其改成：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;powerlevel10k/powerlevel10k&#34;</span>
+</span></span></code></pre></div><p>然后，在终端执行<code>source .zshrc</code>以应用主题。
+接下来，会进入 p10k 的配置页面，为了更好的体验，终端字体请使用带有<code>NF</code>的<code>Nerd Font</code>，比如我所使用的是微软的<code>Cascadia Mono NF</code>，或者也可以去下载其他字体，比如<code>Maple Mono NF</code>等。</p>
+<h3 id="其他">
+<a class="header-anchor" href="#%e5%85%b6%e4%bb%96"></a>
+其他
+</h3><p>什么？想要重新配置 p10k 的主题？简单，终端键入</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">p10k configure
+</span></span></code></pre></div><p>即可。</p>
+<h2 id="安装插件">
+<a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e6%8f%92%e4%bb%b6"></a>
+安装插件
+</h2><p>以下推荐几个好用插件：</p>
+<h3 id="zsh-autosuggestions">
+<a class="header-anchor" href="#zsh-autosuggestions"></a>
+zsh-autosuggestions
+</h3><p>zsh-autosuggestions 可以在你输入命令时，自动推测你可能需要输入的命令，此时按下上箭头即可采用，不断按上还能一直找以你输入的内容开头的你是用过的命令。效果如下：
+<img src="https://image.kuqilin.eu.org/2026/zi-yong-zhong-duan-mei-hua/2026-12-19_15-41-13.gif" 
+     alt="zsh-autosuggestions" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" />
+安装如下，把插件克隆到<code>~/.oh-my-zsh/custom/plugins/</code>下：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-autosuggestions <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-autosuggestions --depth<span class="o">=</span><span class="m">1</span>
+</span></span></code></pre></div><p>然后把插件加入<code>.zshrc</code>中，找到这一行：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>git<span class="o">)</span>
+</span></span></code></pre></div><p>在<code>git</code>后面加上<code>zsh-autosuggestions</code>，如下（为了美观，也可以分行）：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
+</span></span><span class="line"><span class="cl">    git
+</span></span><span class="line"><span class="cl">    zsh-autosuggestions
+</span></span><span class="line"><span class="cl"><span class="o">)</span>
+</span></span></code></pre></div><h3 id="zsh-syntax-highlighting">
+<a class="header-anchor" href="#zsh-syntax-highlighting"></a>
+zsh-syntax-highlighting
+</h3><p>这是一个语法校验高亮插件，帮助判断输入的命令是否正确。安装方式同上：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-syntax-highlighting.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-syntax-highlighting --depth<span class="o">=</span><span class="m">1</span>
+</span></span></code></pre></div><p>然后，修改<code>,zshrc</code>：</p>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
+</span></span><span class="line"><span class="cl">    git
+</span></span><span class="line"><span class="cl">    zsh-autosuggestions
+</span></span><span class="line"><span class="cl">    zsh-syntax-highlighting
+</span></span><span class="line"><span class="cl"><span class="o">)</span>
+</span></span></code></pre></div><h3 id="git">
+<a class="header-anchor" href="#git"></a>
+git
+</h3><p>最后，附上 git 插件提供的别名（来源：<a href="https://www.cnblogs.com/tidus5/p/17201577.html">zsh 下oh-my-zsh git 插件的git 别名记录</a>）：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1">#</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># Aliases</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># (sorted alphabetically)</span>
+</span></span><span class="line"><span class="cl"><span class="c1">#</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">g</span><span class="o">=</span><span class="s1">&#39;git&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ga</span><span class="o">=</span><span class="s1">&#39;git add&#39;</span>				<span class="c1">#添加暂存</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gaa</span><span class="o">=</span><span class="s1">&#39;git add --all&#39;</span>			<span class="c1">#添加所有文件到暂存区</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gapa</span><span class="o">=</span><span class="s1">&#39;git add --patch&#39;</span>			<span class="c1">#添加代码块到暂存区</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gau</span><span class="o">=</span><span class="s1">&#39;git add --update&#39;</span>			<span class="c1">#添加已追踪的文件（修改，删除）到暂存区</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gav</span><span class="o">=</span><span class="s1">&#39;git add --verbose&#39;</span>			<span class="c1">#详细模式</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gap</span><span class="o">=</span><span class="s1">&#39;git apply&#39;</span>				<span class="c1">#应用补丁文件</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gapt</span><span class="o">=</span><span class="s1">&#39;git apply --3way&#39;</span>			<span class="c1">#应用补丁文件（三方合并）</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gb</span><span class="o">=</span><span class="s1">&#39;git branch&#39;</span>				<span class="c1">#查看本地所有分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gba</span><span class="o">=</span><span class="s1">&#39;git branch -a&#39;</span>			<span class="c1">#查看所有的分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbd</span><span class="o">=</span><span class="s1">&#39;git branch -d&#39;</span>			<span class="c1">#删除分支</span>
+</span></span><span class="line"><span class="cl">						<span class="c1">#删除除了 master和develop的其他所有分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbda</span><span class="o">=</span><span class="s1">&#39;git branch --no-color --merged | command grep -vE &#34;^([+*]|\s*($(git_main_branch)|$(git_develop_branch))\s*$)&#34; | command xargs git branch -d 2&gt;/dev/null&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbD</span><span class="o">=</span><span class="s1">&#39;git branch -D&#39;</span>			<span class="c1">#强制删除分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbl</span><span class="o">=</span><span class="s1">&#39;git blame -b -w&#39;</span>			<span class="c1">#查看各行提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbnm</span><span class="o">=</span><span class="s1">&#39;git branch --no-merged&#39;</span>		<span class="c1">#查看所有未合并的分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbr</span><span class="o">=</span><span class="s1">&#39;git branch --remote&#39;</span>			<span class="c1">#查看远程分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbs</span><span class="o">=</span><span class="s1">&#39;git bisect&#39;</span>				<span class="c1">#git二分查错</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbsb</span><span class="o">=</span><span class="s1">&#39;git bisect bad&#39;</span>			<span class="c1">#定位错误提交，标记错误</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbsg</span><span class="o">=</span><span class="s1">&#39;git bisect good&#39;</span>			<span class="c1">#定位错误提交，标记正确</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbsr</span><span class="o">=</span><span class="s1">&#39;git bisect reset&#39;</span>			<span class="c1">#退出查错</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gbss</span><span class="o">=</span><span class="s1">&#39;git bisect start&#39;</span>			<span class="c1">#开始查错</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gc</span><span class="o">=</span><span class="s1">&#39;git commit -v&#39;</span>			<span class="c1">#提交（显示详情）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gc!<span class="o">=</span><span class="s1">&#39;git commit -v --amend&#39;</span>		<span class="c1">#修改提交记录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gcn!<span class="o">=</span><span class="s1">&#39;git commit -v --no-edit --amend&#39;</span>	<span class="c1">#修改文件内容并合并到上一次的commit变更当中</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gca</span><span class="o">=</span><span class="s1">&#39;git commit -v -a&#39;</span>			<span class="c1">#提交所有修改和删除的文件（不包含新文件）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gca!<span class="o">=</span><span class="s1">&#39;git commit -v -a --amend&#39;</span>		<span class="c1">#全提交，并修改提交记录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gcan!<span class="o">=</span><span class="s1">&#39;git commit -v -a --no-edit --amend&#39;</span>	<span class="c1">#全提交，并合到上次commit中</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gcans!<span class="o">=</span><span class="s1">&#39;git commit -v -a -s --no-edit --amend&#39;</span>	<span class="c1">#全提交，加上作者签名，并合到上次commit中</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcam</span><span class="o">=</span><span class="s1">&#39;git commit -a -m&#39;</span>			<span class="c1">#全提交，写提交log</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcsm</span><span class="o">=</span><span class="s1">&#39;git commit -s -m&#39;</span>			<span class="c1">#提交，加作者签名，写提交log</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcas</span><span class="o">=</span><span class="s1">&#39;git commit -a -s&#39;</span>			<span class="c1">#全提交，加作者签名</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcasm</span><span class="o">=</span><span class="s1">&#39;git commit -a -s -m&#39;</span>		<span class="c1">#全提交，加作者签名，写提交log</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcb</span><span class="o">=</span><span class="s1">&#39;git checkout -b&#39;</span>				<span class="c1">#创建并切换分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcf</span><span class="o">=</span><span class="s1">&#39;git config --list&#39;</span>			<span class="c1">#显示git设置</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> gccd<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nb">command</span> git clone --recurse-submodules <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> -d <span class="s2">&#34;</span><span class="nv">$_</span><span class="s2">&#34;</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">cd</span> <span class="s2">&#34;</span><span class="nv">$_</span><span class="s2">&#34;</span> <span class="o">||</span> <span class="nb">cd</span> <span class="s2">&#34;</span><span class="si">${${</span><span class="nv">_</span><span class="p">:</span><span class="nv">t</span><span class="si">}</span><span class="p">%.git</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">gccd</span><span class="o">=</span>git-clone
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcl</span><span class="o">=</span><span class="s1">&#39;git clone --recurse-submodules&#39;</span>		<span class="c1">#克隆，并包含克隆子模块</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gclean</span><span class="o">=</span><span class="s1">&#39;git clean -id&#39;</span>				<span class="c1">#询问并清除未跟踪的文件</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpristine</span><span class="o">=</span><span class="s1">&#39;git reset --hard &amp;&amp; git clean -dffx&#39;</span>	<span class="c1">#重置并清理整个目录</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcm</span><span class="o">=</span><span class="s1">&#39;git checkout $(git_main_branch)&#39;</span>		<span class="c1">#切换到master</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcd</span><span class="o">=</span><span class="s1">&#39;git checkout $(git_develop_branch)&#39;</span>		<span class="c1">#切换到develop</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcmsg</span><span class="o">=</span><span class="s1">&#39;git commit -m&#39;</span>				<span class="c1">#提交日志</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gco</span><span class="o">=</span><span class="s1">&#39;git checkout&#39;</span>				<span class="c1">#检出</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcor</span><span class="o">=</span><span class="s1">&#39;git checkout --recurse-submodules&#39;</span>		<span class="c1">#检出，包含子模块</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcount</span><span class="o">=</span><span class="s1">&#39;git shortlog -sn&#39;</span>				<span class="c1">#显示提交次数</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcp</span><span class="o">=</span><span class="s1">&#39;git cherry-pick&#39;</span>				<span class="c1">#摘取提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcpa</span><span class="o">=</span><span class="s1">&#39;git cherry-pick --abort&#39;</span>			<span class="c1">#放弃摘取</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcpc</span><span class="o">=</span><span class="s1">&#39;git cherry-pick --continue&#39;</span>			<span class="c1">#继续摘取</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcs</span><span class="o">=</span><span class="s1">&#39;git commit -S&#39;</span>				<span class="c1">#签名提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcss</span><span class="o">=</span><span class="s1">&#39;git commit -S -s&#39;</span>				<span class="c1">#签名+署名提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gcssm</span><span class="o">=</span><span class="s1">&#39;git commit -S -s -m&#39;</span>			<span class="c1">#签名+署名，写log提交</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gd</span><span class="o">=</span><span class="s1">&#39;git diff&#39;</span>					<span class="c1">#显示暂存区和工作区的差异</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdca</span><span class="o">=</span><span class="s1">&#39;git diff --cached&#39;</span>				<span class="c1">#显示暂存区和上一次提交(commit)的差异:</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdcw</span><span class="o">=</span><span class="s1">&#39;git diff --cached --word-diff&#39;</span>		<span class="c1">#显示暂存区和上一次提交(commit)的差异:词语差异</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdct</span><span class="o">=</span><span class="s1">&#39;git describe --tags $(git rev-list --tags --max-count=1)&#39;</span>	<span class="c1">#显示最近的tag标签</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gds</span><span class="o">=</span><span class="s1">&#39;git diff --staged&#39;</span>				<span class="c1">#显示暂存区和上一次提交(commit)的差异:</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdt</span><span class="o">=</span><span class="s1">&#39;git diff-tree --no-commit-id --name-only -r&#39;</span>		<span class="c1">#比较两个树对象</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdup</span><span class="o">=</span><span class="s1">&#39;git diff @{upstream}&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gdw</span><span class="o">=</span><span class="s1">&#39;git diff --word-diff&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> gdnolock<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  git diff <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span> <span class="s2">&#34;:(exclude)package-lock.json&#34;</span> <span class="s2">&#34;:(exclude)*.lock&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">gdnolock</span><span class="o">=</span>git-diff
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> gdv<span class="o">()</span> <span class="o">{</span> git diff -w <span class="s2">&#34;</span><span class="nv">$@</span><span class="s2">&#34;</span> <span class="p">|</span> view - <span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">gdv</span><span class="o">=</span>git-diff
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gf</span><span class="o">=</span><span class="s1">&#39;git fetch&#39;</span>					<span class="c1">#git拉取</span>
+</span></span><span class="line"><span class="cl"><span class="c1"># --jobs=&lt;n&gt; was added in git 2.8</span>
+</span></span><span class="line"><span class="cl">is-at-least 2.8 <span class="s2">&#34;</span><span class="nv">$git_version</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">alias</span> <span class="nv">gfa</span><span class="o">=</span><span class="s1">&#39;git fetch --all --prune --jobs=10&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">||</span> <span class="nb">alias</span> <span class="nv">gfa</span><span class="o">=</span><span class="s1">&#39;git fetch --all --prune&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gfo</span><span class="o">=</span><span class="s1">&#39;git fetch origin&#39;</span>				<span class="c1">#git拉取源头</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gfg</span><span class="o">=</span><span class="s1">&#39;git ls-files | grep&#39;</span>				<span class="c1">#搜索暂存区的文件</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gg</span><span class="o">=</span><span class="s1">&#39;git gui citool&#39;</span>				<span class="c1">#打开gui进行提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gga</span><span class="o">=</span><span class="s1">&#39;git gui citool --amend&#39;</span>			<span class="c1">#打开gui修改上次提交</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggf<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  git push --force origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggf</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggfl<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  git push --force-with-lease origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggfl</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggl<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    git pull origin <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> <span class="o">==</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">    git pull origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggl</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggp<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    git push origin <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> <span class="o">==</span> <span class="m">0</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">    git push origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggp</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggpnp<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="k">if</span> <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> <span class="o">==</span> <span class="m">0</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then</span>
+</span></span><span class="line"><span class="cl">    ggl <span class="o">&amp;&amp;</span> ggp
+</span></span><span class="line"><span class="cl">  <span class="k">else</span>
+</span></span><span class="line"><span class="cl">    ggl <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span> <span class="o">&amp;&amp;</span> ggp <span class="s2">&#34;</span><span class="si">${</span><span class="p">*</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  <span class="k">fi</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggpnp</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="k">function</span> ggu<span class="o">()</span> <span class="o">{</span>
+</span></span><span class="line"><span class="cl">  <span class="o">[[</span> <span class="s2">&#34;</span><span class="nv">$#</span><span class="s2">&#34;</span> !<span class="o">=</span> <span class="m">1</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="nb">local</span> <span class="nv">b</span><span class="o">=</span><span class="s2">&#34;</span><span class="k">$(</span>git_current_branch<span class="k">)</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl">  git pull --rebase origin <span class="s2">&#34;</span><span class="si">${</span><span class="nv">b</span><span class="p">:=</span><span class="nv">$1</span><span class="si">}</span><span class="s2">&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="o">}</span>
+</span></span><span class="line"><span class="cl">compdef _git <span class="nv">ggu</span><span class="o">=</span>git-checkout
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggpur</span><span class="o">=</span><span class="s1">&#39;ggu&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggpull</span><span class="o">=</span><span class="s1">&#39;git pull origin &#34;$(git_current_branch)&#34;&#39;</span>			<span class="c1">#拉取当前分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggpush</span><span class="o">=</span><span class="s1">&#39;git push origin &#34;$(git_current_branch)&#34;&#39;</span>			<span class="c1">#推送当前分支</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ggsup</span><span class="o">=</span><span class="s1">&#39;git branch --set-upstream-to=origin/$(git_current_branch)&#39;</span>	<span class="c1">#设置远端分支</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpsup</span><span class="o">=</span><span class="s1">&#39;git push --set-upstream origin $(git_current_branch)&#39;</span>	<span class="c1">#推送到远端分支</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">ghh</span><span class="o">=</span><span class="s1">&#39;git help&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gignore</span><span class="o">=</span><span class="s1">&#39;git update-index --assume-unchanged&#39;</span>			<span class="c1">#本地修改不提交到远程仓库</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gignored</span><span class="o">=</span><span class="s1">&#39;git ls-files -v | grep &#34;^[[:lower:]]&#34;&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> git-svn-dcommit-push<span class="o">=</span><span class="s1">&#39;git svn dcommit &amp;&amp; git push github $(git_main_branch):svntrunk&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gk</span><span class="o">=</span><span class="s1">&#39;\gitk --all --branches &amp;!&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gke</span><span class="o">=</span><span class="s1">&#39;\gitk --all $(git log -g --pretty=%h) &amp;!&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gl</span><span class="o">=</span><span class="s1">&#39;git pull&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glg</span><span class="o">=</span><span class="s1">&#39;git log --stat&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgp</span><span class="o">=</span><span class="s1">&#39;git log --stat -p&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgg</span><span class="o">=</span><span class="s1">&#39;git log --graph&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgga</span><span class="o">=</span><span class="s1">&#39;git log --graph --decorate --all&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glgm</span><span class="o">=</span><span class="s1">&#39;git log --graph --max-count=10&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glo</span><span class="o">=</span><span class="s1">&#39;git log --oneline --decorate&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glol</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)&lt;%an&gt;%Creset&#39;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glols</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)&lt;%an&gt;%Creset&#39; --stat&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glod</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)&lt;%an&gt;%Creset&#39;&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glods</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ad) %C(bold blue)&lt;%an&gt;%Creset&#39; --date=short&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glola</span><span class="o">=</span><span class="s2">&#34;git log --graph --pretty=&#39;%Cred%h%Creset -%C(auto)%d%Creset %s %Cgreen(%ar) %C(bold blue)&lt;%an&gt;%Creset&#39; --all&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glog</span><span class="o">=</span><span class="s1">&#39;git log --oneline --decorate --graph&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gloga</span><span class="o">=</span><span class="s1">&#39;git log --oneline --decorate --graph --all&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glp</span><span class="o">=</span><span class="s2">&#34;_git_log_prettily&#34;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gm</span><span class="o">=</span><span class="s1">&#39;git merge&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmom</span><span class="o">=</span><span class="s1">&#39;git merge origin/$(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmtl</span><span class="o">=</span><span class="s1">&#39;git mergetool --no-prompt&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmtlvim</span><span class="o">=</span><span class="s1">&#39;git mergetool --no-prompt --tool=vimdiff&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gmum</span><span class="o">=</span><span class="s1">&#39;git merge upstream/$(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gma</span><span class="o">=</span><span class="s1">&#39;git merge --abort&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gp</span><span class="o">=</span><span class="s1">&#39;git push&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpd</span><span class="o">=</span><span class="s1">&#39;git push --dry-run&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpf</span><span class="o">=</span><span class="s1">&#39;git push --force-with-lease&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> gpf!<span class="o">=</span><span class="s1">&#39;git push --force&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpoat</span><span class="o">=</span><span class="s1">&#39;git push origin --all &amp;&amp; git push origin --tags&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpr</span><span class="o">=</span><span class="s1">&#39;git pull --rebase&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpu</span><span class="o">=</span><span class="s1">&#39;git push upstream&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gpv</span><span class="o">=</span><span class="s1">&#39;git push -v&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gr</span><span class="o">=</span><span class="s1">&#39;git remote&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gra</span><span class="o">=</span><span class="s1">&#39;git remote add&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grb</span><span class="o">=</span><span class="s1">&#39;git rebase&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grba</span><span class="o">=</span><span class="s1">&#39;git rebase --abort&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbc</span><span class="o">=</span><span class="s1">&#39;git rebase --continue&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbd</span><span class="o">=</span><span class="s1">&#39;git rebase $(git_develop_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbi</span><span class="o">=</span><span class="s1">&#39;git rebase -i&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbm</span><span class="o">=</span><span class="s1">&#39;git rebase $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbom</span><span class="o">=</span><span class="s1">&#39;git rebase origin/$(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbo</span><span class="o">=</span><span class="s1">&#39;git rebase --onto&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grbs</span><span class="o">=</span><span class="s1">&#39;git rebase --skip&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grev</span><span class="o">=</span><span class="s1">&#39;git revert&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grh</span><span class="o">=</span><span class="s1">&#39;git reset&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grhh</span><span class="o">=</span><span class="s1">&#39;git reset --hard&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">groh</span><span class="o">=</span><span class="s1">&#39;git reset origin/$(git_current_branch) --hard&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grm</span><span class="o">=</span><span class="s1">&#39;git rm&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grmc</span><span class="o">=</span><span class="s1">&#39;git rm --cached&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grmv</span><span class="o">=</span><span class="s1">&#39;git remote rename&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grrm</span><span class="o">=</span><span class="s1">&#39;git remote remove&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grs</span><span class="o">=</span><span class="s1">&#39;git restore&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grset</span><span class="o">=</span><span class="s1">&#39;git remote set-url&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grss</span><span class="o">=</span><span class="s1">&#39;git restore --source&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grst</span><span class="o">=</span><span class="s1">&#39;git restore --staged&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grt</span><span class="o">=</span><span class="s1">&#39;cd &#34;$(git rev-parse --show-toplevel || echo .)&#34;&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gru</span><span class="o">=</span><span class="s1">&#39;git reset --&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grup</span><span class="o">=</span><span class="s1">&#39;git remote update&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">grv</span><span class="o">=</span><span class="s1">&#39;git remote -v&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsb</span><span class="o">=</span><span class="s1">&#39;git status -sb&#39;</span>			<span class="c1">#查看当前状态（简略模式，显示分支）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsd</span><span class="o">=</span><span class="s1">&#39;git svn dcommit&#39;</span>			<span class="c1">#git-svn提交</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsh</span><span class="o">=</span><span class="s1">&#39;git show&#39;</span>				<span class="c1">#显示各种类型的git对象</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsi</span><span class="o">=</span><span class="s1">&#39;git submodule init&#39;</span>		<span class="c1">#初始化子模块</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsps</span><span class="o">=</span><span class="s1">&#39;git show --pretty=short --show-signature&#39;</span>		<span class="c1">#显示对象（简略美化，显示签名）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsr</span><span class="o">=</span><span class="s1">&#39;git svn rebase&#39;</span>			<span class="c1">#git-svn更新（几乎等效于”svn update”）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gss</span><span class="o">=</span><span class="s1">&#39;git status -s&#39;</span>			<span class="c1">#查看当前状态（简略模式）</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gst</span><span class="o">=</span><span class="s1">&#39;git status&#39;</span>				<span class="c1">#查看当前状态</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="c1"># use the default stash push on git 2.13 and newer</span>
+</span></span><span class="line"><span class="cl">is-at-least 2.13 <span class="s2">&#34;</span><span class="nv">$git_version</span><span class="s2">&#34;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">&amp;&amp;</span> <span class="nb">alias</span> <span class="nv">gsta</span><span class="o">=</span><span class="s1">&#39;git stash push&#39;</span> <span class="se">\
+</span></span></span><span class="line"><span class="cl">  <span class="o">||</span> <span class="nb">alias</span> <span class="nv">gsta</span><span class="o">=</span><span class="s1">&#39;git stash save&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstaa</span><span class="o">=</span><span class="s1">&#39;git stash apply&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstc</span><span class="o">=</span><span class="s1">&#39;git stash clear&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstd</span><span class="o">=</span><span class="s1">&#39;git stash drop&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstl</span><span class="o">=</span><span class="s1">&#39;git stash list&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstp</span><span class="o">=</span><span class="s1">&#39;git stash pop&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsts</span><span class="o">=</span><span class="s1">&#39;git stash show --text&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstu</span><span class="o">=</span><span class="s1">&#39;gsta --include-untracked&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gstall</span><span class="o">=</span><span class="s1">&#39;git stash --all&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsu</span><span class="o">=</span><span class="s1">&#39;git submodule update&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gsw</span><span class="o">=</span><span class="s1">&#39;git switch&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gswc</span><span class="o">=</span><span class="s1">&#39;git switch -c&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gswm</span><span class="o">=</span><span class="s1">&#39;git switch $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gswd</span><span class="o">=</span><span class="s1">&#39;git switch $(git_develop_branch)&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gts</span><span class="o">=</span><span class="s1">&#39;git tag -s&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gtv</span><span class="o">=</span><span class="s1">&#39;git tag | sort -V&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gtl</span><span class="o">=</span><span class="s1">&#39;gtl(){ git tag --sort=-v:refname -n -l &#34;${1}*&#34; }; noglob gtl&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gunignore</span><span class="o">=</span><span class="s1">&#39;git update-index --no-assume-unchanged&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gunwip</span><span class="o">=</span><span class="s1">&#39;git log -n 1 | grep -q -c &#34;\-\-wip\-\-&#34; &amp;&amp; git reset HEAD~1&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gup</span><span class="o">=</span><span class="s1">&#39;git pull --rebase&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupv</span><span class="o">=</span><span class="s1">&#39;git pull --rebase -v&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupa</span><span class="o">=</span><span class="s1">&#39;git pull --rebase --autostash&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupav</span><span class="o">=</span><span class="s1">&#39;git pull --rebase --autostash -v&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupom</span><span class="o">=</span><span class="s1">&#39;git pull --rebase origin $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gupomi</span><span class="o">=</span><span class="s1">&#39;git pull --rebase=interactive origin $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">glum</span><span class="o">=</span><span class="s1">&#39;git pull upstream $(git_main_branch)&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gwch</span><span class="o">=</span><span class="s1">&#39;git whatchanged -p --abbrev-commit --pretty=medium&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gwip</span><span class="o">=</span><span class="s1">&#39;git add -A; git rm $(git ls-files --deleted) 2&gt; /dev/null; git commit --no-verify --no-gpg-sign -m &#34;--wip-- [skip ci]&#34;&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gam</span><span class="o">=</span><span class="s1">&#39;git am&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gamc</span><span class="o">=</span><span class="s1">&#39;git am --continue&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gams</span><span class="o">=</span><span class="s1">&#39;git am --skip&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gama</span><span class="o">=</span><span class="s1">&#39;git am --abort&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nb">alias</span> <span class="nv">gamscp</span><span class="o">=</span><span class="s1">&#39;git am --show-current-patch&#39;</span>
+</span></span></code></pre></div><h2 id="结语">
+<a class="header-anchor" href="#%e7%bb%93%e8%af%ad"></a>
+结语
+</h2><p>本文是我自用的 zsh 配置，参考文章如下：</p>
+<ul>
+<li><a href="https://zhuanlan.zhihu.com/p/441676276">zsh 安装与配置：9步打造高效命令行</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/35283688">Oh My Zsh, 『 安装 &amp; 配置 』</a></li>
+<li><a href="https://zhuanlan.zhihu.com/p/265525597">Oh My Zsh, 『 Powerlevel10k 安装 &amp; 配置 』</a></li>
+</ul>
+
+        
+        <hr><p>本文2026-12-19首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-12-19</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>记录</category><category>教程</category>
+      
+    </item>
+    
+      
+    
+
+    <item>
+      <title>“十佳学生”决赛演讲稿</title>
+      <link>https://www.kuqilin.top/zh-tw/post/shi-jia-xue-sheng-jue-sai-yan-jiang-gao/</link>
+      <pubDate>Mon, 07 Dec 2026 07:40:00 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/shi-jia-xue-sheng-jue-sai-yan-jiang-gao/</guid>
+      <description>
+        <![CDATA[<h1>“十佳学生”决赛演讲稿</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <p>尊敬的各位领导、老师，亲爱的同学们：</p>
+<p>大家早上好！我是<span class="spoiler">已脱敏处理</span><link rel="preload" as="style" href="/css/spoiler.min.2114e8f1feca8cfcd2c014ff74616d2253d3e314768484e18755f03c496fbb05.css" onload="this.onload=null;this.rel='stylesheet'" />。</p>
+<p>今天，我想用高中里的两段经历，谈谈我对 <strong>“热爱”</strong> 和 <strong>“纯粹”</strong> 的理解。</p>
+<p><em>有些热爱，并不是从一开始就知道自己能走多远</em>，而是在经历挫折之后，依然让人愿意继续前行。对我来说，这份热爱，来自编程。</p>
+<p>高中前两年，我花了不少时间学习编程，其中很大一部分都投入到了信息学竞赛中。<strong>每周将近一半的晚修时间，我都留给了算法的学习和一道道待解决的题目。</strong></p>
+<p>然而，面对不那么突出的竞赛成绩和自己付出的大量时间，我也曾经怀疑过自己，甚至想过放弃。那天晚上，从琼华楼机房走回到宿舍，我花走了将近十五分钟，想了很久。最终，我还是选择了继续坚持。<strong>因为每当我理清一道题的思路，真正理解一个曾经困住自己的算法时，我依然能感受到那份探索的乐趣。</strong> 正是这份热爱，让我不断坚持。</p>
+<p>两年过去，我并没有取得特别亮眼的竞赛成绩，但这段经历带给我的，并不只有竞赛本身。还有我逐渐养成的分析问题、解决问题的思考方式。<strong>这些思维方式也慢慢迁移到了文化课当中，让我能够更有条理地面对学习中的难题。</strong></p>
+<p>竞赛让我体会到了热爱，而制作学习工具的经历，则让我对 “纯粹” 有了更具体的理解。</p>
+<div class="gallery-wall" id="photoWall-69e40fecd"></div>
+<script>
+  (function() {
+    const imageUrls = JSON.parse("[\"https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/wen-yan-shi-ci.webp\",\"https://www.kuqilin.top/images/shi-jia-xue-sheng-jue-sai-yan-jiang/wang-wen-sheng-yi.webp\"]");
+    let images = [];
+    const wallId = '#photoWall-69e40fecd';
+    let resizeTimer;
+    let lastWidth = 0;
+    
+    function init() {
+      createInitialDOM();
+      loadImages();
+      const wall = _$(wallId);
+      if (wall && window.ResizeObserver) {
+        const observer = new ResizeObserver((entries) => {
+          const newWidth = entries[0].contentRect.width;
+          if (Math.abs(newWidth - lastWidth) > 1) {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(renderPhotoWall, 250);
+          }
+        });
+        observer.observe(wall);
+      } else {
+        window.addEventListener('resize', handleResize);
+      }
+    }
+    
+    function createInitialDOM() {
+      const wall = _$(wallId);
+      if (!wall || !imageUrls.length) return;
+      
+      wall.style.opacity = '0';
+      wall.style.pointerEvents = 'none';
+      
+      imageUrls.forEach((url) => {
+        images.push({
+          width: 800,
+          height: 600,
+          aspectRatio: 4/3,
+          url: url,
+          loaded: false
+        });
+      });
+      
+      renderPhotoWall();
+    }
+    
+    function loadImages() {
+      const loadPromises = imageUrls.map((url, index) => {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.onload = () => {
+            if (images[index]) {
+              images[index].width = img.naturalWidth;
+              images[index].height = img.naturalHeight;
+              images[index].aspectRatio = img.naturalWidth / img.naturalHeight;
+              images[index].loaded = true;
+            }
+            resolve();
+          };
+          img.onerror = () => {
+            if (images[index]) {
+              images[index].loaded = true;
+            }
+            resolve();
+          };
+          img.src = url;
+        });
+      });
+      
+      Promise.all(loadPromises)
+        .then(() => {
+          const wall = _$(wallId);
+          if (wall) {
+            wall.style.opacity = '1';
+            wall.style.pointerEvents = 'auto';
+            wall.style.transition = 'opacity 0.3s ease';
+          }
+          renderPhotoWall();
+        })
+        .catch((error) => console.error("图片加载失败:", error));
+    }
+    
+    function renderPhotoWall() {
+      const wall = _$(wallId);
+      
+      if (!images.length || !wall) return;
+      
+      const screenWidth = wall.offsetWidth || window.innerWidth - 40;
+      lastWidth = screenWidth;
+      
+      wall.innerHTML = "";
+      const rowHeight = 200;
+      const gap = 10;
+      const maxPerRow = 4;
+      
+      let row = [];
+      let rowWidth = 0;
+      const rows = [];
+      
+      images.forEach((img) => {
+        const scaledWidth = rowHeight * img.aspectRatio;
+        
+        if (rowWidth + scaledWidth <= screenWidth && row.length < maxPerRow) {
+          row.push(img);
+          rowWidth += scaledWidth + gap;
+        } else {
+          if (row.length) rows.push(row);
+          row = [img];
+          rowWidth = scaledWidth + gap;
+        }
+      });
+      
+      if (row.length) rows.push(row);
+      
+      rows.forEach((row) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.style.cssText = `display: flex; gap: ${gap}px; width: 100%`;
+        
+        row.forEach((img) => {
+          const item = document.createElement("div");
+          item.className = "photo-item";
+          const flex = row.length === 1 ? '1' : img.aspectRatio;
+          item.style.cssText = `flex: ${flex}; height: ${rowHeight}px`;
+          
+          const imgEl = document.createElement("img");
+          imgEl.alt = "Gallery Image";
+          imgEl.style.cssText = "width: 100%; height: 100%; object-fit: cover";
+          imgEl.className = "lazyload";
+          imgEl.dataset.src = img.url;
+          imgEl.dataset.sizes = "auto";
+
+          const link = document.createElement("a");
+          link.href = img.url;
+          link.dataset.pswpWidth = img.width;
+          link.dataset.pswpHeight = img.height;
+          link.target = "_blank";
+          link.className = "article-gallery-item";
+          link.style.cssText = "width: 100%; height: 100%";
+          link.appendChild(imgEl);
+          
+          item.appendChild(link);
+          rowDiv.appendChild(item);
+        });
+        
+        wall.appendChild(rowDiv);
+      });
+    }
+    
+    function handleResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(renderPhotoWall, 250);
+    }
+    
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  })();
+</script><link rel="preload" as="style" href="/css/gallery.min.94cd3998ffbf0abe50a0f8a9251c39f9df60899a02db59add20026d894f2d44f.css" onload="this.onload=null;this.rel='stylesheet'" />
+<p>暑假里，我把语文科组下发的三百多个容易望文生义的成语做成了小测，放到了网上；后来又把中、高考高频重点文言实词、虚词整理成一个题库，总共六千多条，也放到了网上。<strong>这件事没有人要求我，也没有人为此给我报酬。</strong> 我只是觉得，如果能把这些知识点，做成方便复习的工具，自己和同学都可能用得上。</p>
+<p>后来，也确实有同学拿去用了，也给我发来了评价和反馈。有说很有意思的，也有说很方便的，还有给我发来改进建议的。<strong>看到自己花费时间做的东西能够在别人的学习中派上用场，我很高兴。</strong> 我逐渐意识到，学习不只是掌握知识，也可以把知识整理好、分享出去，让更多人受益。</p>
+<div class="tabs" id="tab-tab_8cf097a3_2">
+		<ul class="nav-tabs"><li class="tab active"><a class="#tab_8cf097a3_2-1">朋友评价</a></li><li class="tab"><a class="#tab_8cf097a3_2-2">前公关部部长评价</a></li><li class="tab"><a class="#tab_8cf097a3_2-3">前组织部部长评价</a></li><div class="tab-indicator"></div></ul>
+		<div class="tab-content"><div class="tab-pane active" id="tab_8cf097a3_2-1"><img src="https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/dhx.webp" 
+     alt="dhx" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></div><div class="tab-pane" id="tab_8cf097a3_2-2"><img src="https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/wgh.webp" 
+     alt="wgh" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></div><div class="tab-pane" id="tab_8cf097a3_2-3"><img src="https://image.kuqilin.eu.org/2026/shi-jia-xue-sheng-jue-sai-yan-jiang/fqy.webp" 
+     alt="fqy" 
+     referrerpolicy="no-referrer" 
+     loading="lazy" /></div></div>
+	</div><link rel="preload" as="style" href="/css/tabs.min.3ae39a7a9cad94cb9182aebe0a73203631a4f0f9616ef514f4ec0154ccbce0a9.css" onload="this.onload=null;this.rel='stylesheet'" />
+<p><em>纯粹，并不是做的事情一定没有用，也不是不在乎结果</em>，而是有些事情，即使没有奖励和回报，我依然愿意花费时间去做，因为我觉得它本身就值得。</p>
+<p>回望这两段经历，我逐渐明白：<strong>热爱与纯粹有着不同的意义，却又彼此相连。</strong> 热爱让我在经历挫折后继续前行，纯粹让我在前行收获后愿意分享。</p>
+<p>作为一名高三学生，我知道自己还有许多不足，也还有很多值得探索的未知。未来，我会继续这份保持探索未知的热情，也希望把自己的所学、所思、所得分享给身边的人，<strong>在不断学习中成长，在帮助他人中实现自己的价值。</strong></p>
+<p>最后，我要感谢广雅提供的资源与平台，感谢老师和同学们的帮助，也感谢家人的支持。正是这些鼓励与陪伴，让我能够 <strong>“热爱抵岁月，纯粹见群星”</strong>。</p>
+<p>我的演讲完毕，谢谢大家！</p>
+
+        
+        <hr><p>本文2026-12-07首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-12-07</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>记录</category>
+      
+    </item>
+    
+      
+    
+
+    <item>
+      <title>香橙派4Pro避坑指南</title>
+      <link>https://www.kuqilin.top/zh-tw/post/opi4pro-bi-keng-zhi-nan/</link>
+      <pubDate>Sat, 17 Oct 2026 16:41:30 &#43;0800</pubDate>
+      <author>kuqilin@outlook.com (Kuqilin)</author>
+      <guid>https://www.kuqilin.top/zh-tw/post/opi4pro-bi-keng-zhi-nan/</guid>
+      <description>
+        <![CDATA[<h1>香橙派4Pro避坑指南</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
+        
+          <p>最近入手了一块香橙派 4 Pro 的板子，可惜这块板实在太小众了，网上鲜有教程，因此把自己所踩过的坑放出来，供大家参考。</p>
+<h2 id="系统镜像选择">
+<a class="header-anchor" href="#%e7%b3%bb%e7%bb%9f%e9%95%9c%e5%83%8f%e9%80%89%e6%8b%a9"></a>
+系统镜像选择
+</h2><p>官方的镜像有很多，有 Ubuntu、Debian、Android 等，想来很少人会选 Android，在此便不予谈论。</p>
+<p>在选择镜像之前，请先了解你所需要的功能。正所谓 “鱼和熊掌不可兼得”，香橙派 4 Pro 的 NPU 和 Tun 也不可兼得。<br>
+官方打包的镜像，无论是桌面版本还是服务器版本，无论是 Ubuntu 还是 Debian，都没有把 Tun 编译进去。而社区维护的 Armbian 虽然有编译 Tun 模块，但是因为香橙派 4 Pro 的 NPU 驱动是闭源的，所以 Armbian 并不能用上 NPU。</p>
+<p>总而言之，如果你需要使用<strong>代理软件</strong>，如 Mihomo 等，则需选择社区版 Armbian；如果你需要使用 NPU，则选择官方镜像。</p>
+<h2 id="sftp-软件">
+<a class="header-anchor" href="#sftp-%e8%bd%af%e4%bb%b6"></a>
+SFTP 软件
+</h2><p>相信大家都会把 ssh 的密码登录关掉，换成公钥登录。然而，部分安卓的 SFTP 软件用的库十分老旧，导致现在大部分<code>ssh-keygen</code>生成的<code>rsa</code>和<code>ed25519</code>密钥无法使用，比如<code>Material Files</code>和<code>ServerBox</code>两位。</p>
+<p>为了在这两个软件上连上你的 Pi，并且足够安全，你需要再生成一个<code>ecdsa</code>的密钥，使用：</p>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">ssh-keygen -t ecdsa -b <span class="m">256</span>
+</span></span></code></pre></div><p>将生成的公钥放在 Pi 上，将私钥给<code>ServerBox</code>和<code>Material Files</code>即可正常使用。</p>
+<hr>
+<p>本文将持续更新</p>
+
+        
+        <hr><p>本文2026-10-17首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-10-17</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
+      </description>
+      
+        <category>记录</category>
+      
+    </item>
     
       
     
@@ -254,7 +1021,7 @@ Btw，$2026$年$02$月$16$日，是本世纪第$9178$天😆</p>
 <p>对了，今年参加了“十佳学生”竞选。本来以为那个体测成绩会绊我一脚，结果却给我过了第一轮的“广雅好少年”。广雅真草台，本来说好要假期就给我们制作海报的，结果拖到八月底，29 号才发了方案……怎么说呢？只好斥巨资开了个<em>Canvas可画</em>的会员，耗时两天做出了这个玩意：</p>
 <details class="details custom-block">
   <summary>想看就给我乖乖开网页😉</summary>
-  <div class="details-content"><p><img src="https://image.kuqilin.eu.org/2026/10GoodStudents.jpg" 
+  <div class="details-content"><p><img src="https://image.kuqilin.eu.org/2026/10GoodStudents.jpg.bad" 
      alt="海报" 
      referrerpolicy="no-referrer" 
      loading="lazy" /></p>
@@ -1169,232 +1936,6 @@ html[data-theme="dark"] .wq2-quiz .wq2-count { color: #6db7c7; }
 
         
         <hr><p>本文2026-08-16首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-16</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>一些有用的东西</title>
-      <link>https://www.kuqilin.top/zh-tw/post/yi-xie-you-yong-de-dong-xi/</link>
-      <pubDate>Sat, 15 Aug 2026 23:50:24 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/yi-xie-you-yong-de-dong-xi/</guid>
-      <description>
-        <![CDATA[<h1>一些有用的东西</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          <p>这里放一些小工具、网页之类的。</p>
-<a href="https://kuqilin.github.io/wang-wen-sheng-yi/quiz.html" title="315 望文生义成语释义辨析" target="_blank">315 望文生义成语释义辨析</a>
-<a href="https://kuqilin.github.io/wang-wen-sheng-yi/quiz1.html" title="315 望文生义成语用法辨析" target="_blank">315 望文生义成语用法辨析</a>
-<a href="https://kuqilin.github.io/docs/leizhou-guide.html" title="雷州一日游" target="_blank">雷州一日游</a>
-<a href="https://kuqilin.github.io/docs/xuwen-guide.html" title="徐闻一日游" target="_blank">徐闻一日游</a>
-
-        
-        <hr><p>本文2026-08-15首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-15</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>37 签名 SVG 图片</title>
-      <link>https://www.kuqilin.top/zh-tw/post/37-signature/</link>
-      <pubDate>Wed, 22 Jul 2026 22:59:49 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/37-signature/</guid>
-      <description>
-        <![CDATA[<h1>37 签名 SVG 图片</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          
-  <blockquote class="alert-blockquote tips">
-    <p class="alert-heading">
-      Tips
-    </p>
-    <p><p>2026.07.23 21:33:48 UTC+08:00<br>
-Vibe 优化了所有 SVG 使得文件大小压缩了⅓，感谢 Deepseek-v4-pro。</p></p>
-  </blockquote>
-
-<p>忙活许久，终于让 AI 把$37$的签名用 SVG 画出来了。猜猜用的什么？答案出乎意料，是豆包。为什么不用 Deepseek 呢，因为鄙人提示词描述太烂了，Deepseek 为了理解我的要求，会思考特别久，而豆包确实很快，不过……这就是忙活这么久的原因😁<br>
-你问为什么不把 Deepseek 的思考关掉？因为豆包写的 svg 可以直接预览！</p>
-<p>看看成果吧：</p>
-<blockquote>
-<p>这张是 SVG 格式透明背景
-<img src="https://kuqilin.github.io/images/thirtyseven.svg" 
-     alt="thirtyseven-svg" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" /></p>
-</blockquote>
-<hr>
-<blockquote>
-<p>这张是 SVG 格式透明背景白色填充
-<img src="https://kuqilin.github.io/images/thirtyseven-fill.svg" 
-     alt="thirtyseven-fill-svg" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" /></p>
-</blockquote>
-<hr>
-<p>我也不知道作者为什么作者要放白色填充的进来，配置文件里也没看到用了，但还是放上吧（</p>
-<p>下面是源码，可以自行更改颜色</p>
-<div class="highlight" name="thirtyseven.svg"><pre tabindex="0" class="chroma"><code class="language-svg" data-lang="svg"><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span> <span class="na">viewBox=</span><span class="s">&#34;0 0 300 300&#34;</span> <span class="na">width=</span><span class="s">&#34;300&#34;</span> <span class="na">height=</span><span class="s">&#34;300&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="c">&lt;!-- 核心缩放与居中变换 --&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;g</span> <span class="na">transform=</span><span class="s">&#34;translate(150, 150) scale(1.645) translate(-150, -150)&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 多边形与线段（描边样式统一，无需填充） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;g</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;3&#34;</span> <span class="na">fill=</span><span class="s">&#34;none&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;polygon</span> <span class="na">points=</span><span class="s">&#34;150,193.35 137.5,171.64 112.5,171.64 125,150 112.5,128.36 137.5,128.36 150,106.65 162.5,128.36 187.5,128.36 175,150 187.5,171.64 162.5,171.64&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;polygon</span> <span class="na">points=</span><span class="s">&#34;150,236.60 125,193.35 75,193.35 100,150 75,106.65 125,106.65 150,63.40 175,106.65 225,106.65 200,150 225,193.35 175,193.35&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">      
-</span></span><span class="line"><span class="cl">      <span class="c">&lt;!-- 合并所有主轴与中点连线 --&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M100,150 L200,150 M125,193.35 L175,106.65 M125,106.65 L175,193.35 M100,193.35 L87.5,171.64 M87.5,128.36 L100,106.65 M137.5,85.03 L162.5,85.03 M200,106.65 L212.5,128.36 M212.5,171.64 L200,193.35 M162.5,214.97 L137.5,214.97&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/g&gt;</span>
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 合并所有圆心点（利用 path 和圆头端点模拟圆形） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M150,150 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M150,193.35 h0 M137.5,171.64 h0 M112.5,171.64 h0 M125,150 h0 M112.5,128.36 h0 M137.5,128.36 h0 M150,106.65 h0 M162.5,128.36 h0 M187.5,128.36 h0 M175,150 h0 M187.5,171.64 h0 M162.5,171.64 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M150,236.60 h0 M125,193.35 h0 M75,193.35 h0 M100,150 h0 M75,106.65 h0 M125,106.65 h0 M150,63.40 h0 M175,106.65 h0 M225,106.65 h0 M200,150 h0 M225,193.35 h0 M175,193.35 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M137.5,214.97 h0 M100,193.35 h0 M87.5,171.64 h0 M87.5,128.36 h0 M100,106.65 h0 M137.5,85.03 h0 M162.5,85.03 h0 M200,106.65 h0 M212.5,128.36 h0 M212.5,171.64 h0 M200,193.35 h0 M162.5,214.97 h0&#34;</span> 
-</span></span><span class="line"><span class="cl">          <span class="na">fill=</span><span class="s">&#34;none&#34;</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;9&#34;</span> <span class="na">stroke-linecap=</span><span class="s">&#34;round&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">          
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/g&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/svg&gt;</span>
-</span></span></code></pre></div><hr>
-<div class="highlight" name="thirtyseven-fill.svg"><pre tabindex="0" class="chroma"><code class="language-svg" data-lang="svg"><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span> <span class="na">viewBox=</span><span class="s">&#34;0 0 300 300&#34;</span> <span class="na">width=</span><span class="s">&#34;300&#34;</span> <span class="na">height=</span><span class="s">&#34;300&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="c">&lt;!-- 核心缩放与居中变换 --&gt;</span>
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;g</span> <span class="na">transform=</span><span class="s">&#34;translate(150, 150) scale(1.6465) translate(-150, -150)&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 带白色填充的多边形（描边样式统一） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;g</span> <span class="na">fill=</span><span class="s">&#34;#ffffff&#34;</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;3&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;polygon</span> <span class="na">points=</span><span class="s">&#34;150,236.60 125,193.35 75,193.35 100,150 75,106.65 125,106.65 150,63.40 175,106.65 225,106.65 200,150 225,193.35 175,193.35&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;polygon</span> <span class="na">points=</span><span class="s">&#34;150,193.35 137.5,171.64 112.5,171.64 125,150 112.5,128.36 137.5,128.36 150,106.65 162.5,128.36 187.5,128.36 175,150 187.5,171.64 162.5,171.64&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/g&gt;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 合并所有主轴与中点连线（无填充） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M100,150 L200,150 M125,193.35 L175,106.65 M125,106.65 L175,193.35 M100,193.35 L87.5,171.64 M87.5,128.36 L100,106.65 M137.5,85.03 L162.5,85.03 M200,106.65 L212.5,128.36 M212.5,171.64 L200,193.35 M162.5,214.97 L137.5,214.97&#34;</span> 
-</span></span><span class="line"><span class="cl">          <span class="na">fill=</span><span class="s">&#34;none&#34;</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;3&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 合并所有圆点（利用零长度路径和圆头端点模拟 r=4.5 的圆） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M150,150 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M150,193.35 h0 M137.5,171.64 h0 M112.5,171.64 h0 M125,150 h0 M112.5,128.36 h0 M137.5,128.36 h0 M150,106.65 h0 M162.5,128.36 h0 M187.5,128.36 h0 M175,150 h0 M187.5,171.64 h0 M162.5,171.64 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M150,236.60 h0 M125,193.35 h0 M75,193.35 h0 M100,150 h0 M75,106.65 h0 M125,106.65 h0 M150,63.40 h0 M175,106.65 h0 M225,106.65 h0 M200,150 h0 M225,193.35 h0 M175,193.35 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M137.5,214.97 h0 M100,193.35 h0 M87.5,171.64 h0 M87.5,128.36 h0 M100,106.65 h0 M137.5,85.03 h0 M162.5,85.03 h0 M200,106.65 h0 M212.5,128.36 h0 M212.5,171.64 h0 M200,193.35 h0 M162.5,214.97 h0&#34;</span> 
-</span></span><span class="line"><span class="cl">          <span class="na">fill=</span><span class="s">&#34;none&#34;</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;9&#34;</span> <span class="na">stroke-linecap=</span><span class="s">&#34;round&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">          
-</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/g&gt;</span>
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/svg&gt;</span>
-</span></span></code></pre></div><hr>
-<p>这里再附一个没那么大的，因为<code>preloader</code>如果用了上面的，会有遮住文字<code>算算数学中…</code>，所以这是没那么大的</p>
-<div class="highlight" name="thirtyseven-preloader.svg"><pre tabindex="0" class="chroma"><code class="language-svg" data-lang="svg"><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span> <span class="na">viewBox=</span><span class="s">&#34;0 0 300 300&#34;</span> <span class="na">width=</span><span class="s">&#34;300&#34;</span> <span class="na">height=</span><span class="s">&#34;300&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 多边形与线段（描边样式统一，无需填充） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;g</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;3&#34;</span> <span class="na">fill=</span><span class="s">&#34;none&#34;</span><span class="nt">&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;polygon</span> <span class="na">points=</span><span class="s">&#34;150,193.35 137.5,171.64 112.5,171.64 125,150 112.5,128.36 137.5,128.36 150,106.65 162.5,128.36 187.5,128.36 175,150 187.5,171.64 162.5,171.64&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;polygon</span> <span class="na">points=</span><span class="s">&#34;150,236.60 125,193.35 75,193.35 100,150 75,106.65 125,106.65 150,63.40 175,106.65 225,106.65 200,150 225,193.35 175,193.35&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">      
-</span></span><span class="line"><span class="cl">      <span class="c">&lt;!-- 合并所有主轴与中点连线 --&gt;</span>
-</span></span><span class="line"><span class="cl">      <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M100,150 L200,150 M125,193.35 L175,106.65 M125,106.65 L175,193.35 M100,193.35 L87.5,171.64 M87.5,128.36 L100,106.65 M137.5,85.03 L162.5,85.03 M200,106.65 L212.5,128.36 M212.5,171.64 L200,193.35 M162.5,214.97 L137.5,214.97&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;/g&gt;</span>
-</span></span><span class="line"><span class="cl">    
-</span></span><span class="line"><span class="cl">    <span class="c">&lt;!-- 合并所有圆心点（利用 path 和圆头端点模拟圆形） --&gt;</span>
-</span></span><span class="line"><span class="cl">    <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;M150,150 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M150,193.35 h0 M137.5,171.64 h0 M112.5,171.64 h0 M125,150 h0 M112.5,128.36 h0 M137.5,128.36 h0 M150,106.65 h0 M162.5,128.36 h0 M187.5,128.36 h0 M175,150 h0 M187.5,171.64 h0 M162.5,171.64 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M150,236.60 h0 M125,193.35 h0 M75,193.35 h0 M100,150 h0 M75,106.65 h0 M125,106.65 h0 M150,63.40 h0 M175,106.65 h0 M225,106.65 h0 M200,150 h0 M225,193.35 h0 M175,193.35 h0 
-</span></span></span><span class="line"><span class="cl"><span class="s">             M137.5,214.97 h0 M100,193.35 h0 M87.5,171.64 h0 M87.5,128.36 h0 M100,106.65 h0 M137.5,85.03 h0 M162.5,85.03 h0 M200,106.65 h0 M212.5,128.36 h0 M212.5,171.64 h0 M200,193.35 h0 M162.5,214.97 h0&#34;</span> 
-</span></span><span class="line"><span class="cl">          <span class="na">fill=</span><span class="s">&#34;none&#34;</span> <span class="na">stroke=</span><span class="s">&#34;#1a768c&#34;</span> <span class="na">stroke-width=</span><span class="s">&#34;9&#34;</span> <span class="na">stroke-linecap=</span><span class="s">&#34;round&#34;</span> <span class="nt">/&gt;</span>
-</span></span><span class="line"><span class="cl">          
-</span></span><span class="line"><span class="cl"><span class="nt">&lt;/svg&gt;</span>
-</span></span></code></pre></div><p>好的，就这样了。</p>
-
-        
-        <hr><p>本文2026-07-22首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-08-01</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
-      </description>
-      
-        <category>记录</category>
-      
-    </item>
-    
-      
-    
-
-    <item>
-      <title>网站看板娘 —— 37 泉眼深处</title>
-      <link>https://www.kuqilin.top/zh-tw/post/kan-ban-niang/</link>
-      <pubDate>Tue, 28 Jul 2026 20:41:02 &#43;0800</pubDate>
-      <author>kuqilin@outlook.com (Kuqilin)</author>
-      <guid>https://www.kuqilin.top/zh-tw/post/kan-ban-niang/</guid>
-      <description>
-        <![CDATA[<h1>网站看板娘 —— 37 泉眼深处</h1><p>作者：Kuqilin（kuqilin@outlook.com）</p>
-        
-          <h2 id="再次更新">
-<a class="header-anchor" href="#%e5%86%8d%e6%ac%a1%e6%9b%b4%e6%96%b0"></a>
-再次更新
-</h2><p>再次更新，用上了 Cloudflare 的 R2 储存桶，绑了<code>kuqilin.eu.org</code>域名，可以 <del>尽情</del> 适度食用了。速度比 jsDelivr 快多了！20 秒之内 99% 的用户都能加载出来了。都去给我欣赏「泉眼深处」😠😠😠</p>
-<h2 id="更新">
-<a class="header-anchor" href="#%e6%9b%b4%e6%96%b0"></a>
-更新
-</h2><p>太好了，经历各种斗智斗勇（bushi）终于把网站看板娘搞好了 —— 一个不会说话的 37。<br>
-为什么说斗智斗勇呢？你去看<a href="/zh-tw/post/kan-ban-niang/#37-%E5%AE%8C%E7%BE%8E%E7%9A%84%E6%B5%81%E4%BD%93">后文</a>。不容易啊，最终发现有这些小白块大抵是因为大佬解包过程中出了一些小问题，导致模型图片里面有一个白块，当时看模型图片就感觉奇怪，上 9 看了皮肤，发现本来这里什么都没有，于是用 IsoPix Pro 把白块擦掉了，发现终于没有白块了（应该不会有什么问题的）。<br>
-然后也把模型放置位置和大小做了一些调整。可惜的是暂时还不会怎么给她添加例如举牌子、对话框之类的，所以看板娘傻傻的。<br>
-欸，国内裸连 GitHub 还是不太好，把 moc3 文件上传到 jsDelivr 上也没多快，你们最坏情况要 2 分钟才能看到美丽的 37！（最好情况是 3 秒）</p>
-<p>就此事向仓库管理发了 Issue，结果人家已经知道这个问题了:)</p>
-<p><img src="https://image.kuqilin.eu.org/2026/screenshot-2026-07-31-09-58-16.png" 
-     alt="Issue截图" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" /></p>
-<p>那好吧，没删干净。如果你的网络状况良好（指连接 GitHub 速度飞快），那你可以点<a href="https://l2d-viewer.hacxy.cn/viewer?model=https%3A%2F%2Fkuqilin.github.io%2Flive2d%2F37_skin4%2Fv2a2_306604_37_test.model3.json">这里</a>看看，这里能选择 37 的不同表情和动作。</p>
-<p><img src="https://image.kuqilin.eu.org/2026/2026-07-31_10-01-23.png" 
-     alt="37" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" /></p>
-<h2 id="37-完美的流体">
-<a class="header-anchor" href="#37-%e5%ae%8c%e7%be%8e%e7%9a%84%e6%b5%81%e4%bd%93"></a>
-37 完美的流体
-</h2>
-  <blockquote class="alert-blockquote caution">
-    <p class="alert-heading">
-      Caution
-    </p>
-    <p><p>哈哈哈哈哈，下面的内容没有时效性了，我搞定了泉眼深处<br>
-下文原标题为《网站看板娘 —— 37 完美的流体》</p></p>
-  </blockquote>
-
-<p>耗费许久，最终 vibe code 了网站的看板娘出来，《重返未来：1999》里面角色 37 的皮肤——完美的流体。<br>
-或许玩过 1999 的人会问：“难道你不觉得快乐的捕鸟人或者泉眼深处更好看吗？”我会回答：“对！我也想用泉眼深处。”<br>
-只不过，这几个有“亿点点”问题：
-<img src="https://i0.hdslb.com/bfs/openplatform/131f5ad538ef5056c41530d790eaaebf0b5b2325.png" 
-     alt="比较表格" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" />
-具体的情况，请看以下图片：
-<img src="https://i0.hdslb.com/bfs/openplatform/8e4046ea74d5264870f733499e1ea4d49b344720.png" 
-     alt="快乐的捕鸟人" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" />
-<img src="https://i0.hdslb.com/bfs/openplatform/b99d55192a2b02da804cdb4ba33b6ef0eec17752.png" 
-     alt="泉眼深处" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" />
-看到那几个白块了吗？37 的洞二皮也有这个问题，vibe 解决不了 <del>我是废物</del> 没办法了，泉眼深处真的很好看啊，部署出来还会有小鸟在飞来飞去，可是这个白块真的没办法解决，不然也不会用这个 <del>洛天依</del> 完美的流体了。</p>
-<p>本来我用的 Reimu 主题是直接能用 Live2d 的，但是没办法，你 9 的模型版本太高了，只得自己 vibe 出来
-<img src="https://i0.hdslb.com/bfs/openplatform/cd7e9794335c7ded95730954615b507dbcdd9290.png" 
-     alt="vsc界面" 
-     referrerpolicy="no-referrer" 
-     loading="lazy" />
-厉不厉害你 Deepseek-V4-Pro 预览版？</p>
-<p>不过还好，这个皮肤也不算难看。并且动作和表情也还是有的。调了一个 5 秒钟自动切换动画和一个点击切换动画。需要注意的是，在显示宽度小于 960px 的情况下这个看板娘是不会显示的，就跟侧边栏一样，她俩是同步的。<br>
-坏了，为了加快国内的访问速度，把这个“可能侵权”的文件上传到了图床，不知道会有什么风险呢？</p>
-<p>还是感觉很可惜，没能让泉眼深处当网站看板娘😭😭😭</p>
-<p>这些模型都是从<a href="https://github.com/myssal/Reverse-1999-CN-Asset/">https://github.com/myssal/Reverse-1999-CN-Asset/</a>下载的大佬解包资源，如有侵权，请<a href="mailto:kuqilin@outlook.com&amp;subject=%e5%88%a0%e9%99%a4%e4%be%b5%e6%9d%83%e6%96%87%e4%bb%b6">联系删除</a>。</p>
-
-        
-        <hr><p>本文2026-07-28首發於<a href='https://www.kuqilin.top/'>Kuqilin's Blog</a>，最後修改於2026-07-29</p><p>本部落格所有文章除特別聲明外，均採用 BY-NC-SA 授權協議。轉載請註明出處！</p>]]>
       </description>
       
         <category>记录</category>
