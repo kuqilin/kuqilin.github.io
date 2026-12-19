@@ -41,21 +41,21 @@
 </h3><ul>
 <li>Debian 系：</li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo apt update <span class="o">&amp;&amp;</span> sudo apt install zsh -y
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo apt update <span class="o">&amp;&amp;</span> sudo apt install zsh -y
 </span></span></code></pre></div><ul>
 <li>Arch 系：</li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sudo pacman -S zsh
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sudo pacman -S zsh
 </span></span></code></pre></div><p>或者（如果有<code>yay</code>）：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">yay -S zsh
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">yay -S zsh
 </span></span></code></pre></div><h3 id="配置zsh">
 <a class="header-anchor" href="#%e9%85%8d%e7%bd%aezsh"></a>
 配置<code>zsh</code>
 </h3><p>安装完成后，切换当前的 shell 为<code>zsh</code><br>
 首先使用</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">cat /etc/shells
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">cat /etc/shells
 </span></span></code></pre></div><p>查看可用的终端，输出类似这样</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">% cat /etc/shells
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">% cat /etc/shells
 </span></span><span class="line"><span class="cl"><span class="c1"># /etc/shells: valid login shells</span>
 </span></span><span class="line"><span class="cl">/bin/sh
 </span></span><span class="line"><span class="cl">/usr/bin/sh
@@ -68,7 +68,7 @@
 </span></span><span class="line"><span class="cl">/bin/zsh
 </span></span><span class="line"><span class="cl">/usr/bin/zsh
 </span></span></code></pre></div><p>最后面的<code>/bin/zsh</code>就是我们刚才安装的，接下来切换当前的 shell 到 zsh，使用</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">chsh -s /bin/zsh
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">chsh -s /bin/zsh
 </span></span></code></pre></div><p>把默认 shell 设为 zsh，接下来会让你输入密码，完成后默认的 shell 就是 zsh 了，需要重新打开一个终端。</p>
 <p>第一次打开 zsh 会进入配置界面，如下：</p>
 <div class="highlight"><pre tabindex="0" class="chroma"><code class="language-text" data-lang="text"><span class="line"><span class="cl">This is the Z Shell configuration function for new users,
@@ -104,7 +104,7 @@
 </ul>
 </li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
 </span></span></code></pre></div><ul>
 <li>
 <ul>
@@ -112,7 +112,7 @@
 </ul>
 </li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>curl -fsSL https://gitee.com/mirrors/oh-my-zsh/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
 </span></span></code></pre></div><ul>
 <li>使用<code>wget</code>安装</li>
 <li>
@@ -121,7 +121,7 @@
 </ul>
 </li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -<span class="k">)</span><span class="s2">&#34;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget https://raw.github.com/robbyrussell/oh-my-zsh/master/tools/install.sh -O -<span class="k">)</span><span class="s2">&#34;</span>
 </span></span></code></pre></div><ul>
 <li>
 <ul>
@@ -129,7 +129,7 @@
 </ul>
 </li>
 </ul>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget -O- https://gitee.com/pocmon/mirrors/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">sh -c <span class="s2">&#34;</span><span class="k">$(</span>wget -O- https://gitee.com/pocmon/mirrors/raw/master/tools/install.sh<span class="k">)</span><span class="s2">&#34;</span>
 </span></span></code></pre></div>
   <blockquote class="alert-blockquote caution">
     <p class="alert-heading">
@@ -178,7 +178,7 @@
 </span></span><span class="line"><span class="cl">----------------------------------------  
 </span></span><span class="line"><span class="cl">Do you want to overwrite it with the Oh My Zsh template? [Y/n]↩︎
 </span></span></code></pre></div><p>此处键入回车让 Oh My Zsh 覆盖你的 zsh 配置，接着，会让你将<code>zsh</code>设置为默认 shell，回车后输入密码即可，如下：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">······
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">······
 </span></span><span class="line"><span class="cl">Do you want to overwrite it with the Oh My Zsh template? <span class="o">[</span>Y/n<span class="o">]</span>↩︎
 </span></span><span class="line"><span class="cl">Backing up to /home/orangepi/.zshrc.pre-oh-my-zsh  
 </span></span><span class="line"><span class="cl">Using the Oh My Zsh template file and adding it to /home/orangepi/.zshrc.  
@@ -199,23 +199,23 @@
 <a class="header-anchor" href="#%e4%b8%8b%e8%bd%bd-p10k"></a>
 下载 p10k
 </h3><p>这个主题的下载需要用<code>git</code>把主题克隆到 Oh My Zsh 的主题目录，一般是<code>~/.oh-my-zsh/custom/themes/</code>，方式如下：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://github.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://github.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
 </span></span></code></pre></div><p>国内也可以用 Gitee 的镜像进行下载，如下：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://gitee.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone --depth<span class="o">=</span><span class="m">1</span> https://gitee.com/romkatv/powerlevel10k.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="nv">$HOME</span><span class="p">/.oh-my-zsh/custom</span><span class="si">}</span>/themes/powerlevel10k
 </span></span></code></pre></div><h3 id="安装并配置-p10k">
 <a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e5%b9%b6%e9%85%8d%e7%bd%ae-p10k"></a>
 安装并配置 p10k
 </h3><p>然后，编辑<code>.zshrc</code>文件，设置主题为<code>p10k</code>。因为安装完 Oh My Zsh 后默认主题为<code>robbyrussell</code>，因此，需要找到下面这一行：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;robbyrussell&#34;</span>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;robbyrussell&#34;</span>
 </span></span></code></pre></div><p>将其改成：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;powerlevel10k/powerlevel10k&#34;</span>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">ZSH_THEME</span><span class="o">=</span><span class="s2">&#34;powerlevel10k/powerlevel10k&#34;</span>
 </span></span></code></pre></div><p>然后，在终端执行<code>source .zshrc</code>以应用主题。
 接下来，会进入 p10k 的配置页面，为了更好的体验，终端字体请使用带有<code>NF</code>的<code>Nerd Font</code>，比如我所使用的是微软的<code>Cascadia Mono NF</code>，或者也可以去下载其他字体，比如<code>Maple Mono NF</code>等。</p>
 <h3 id="其他">
 <a class="header-anchor" href="#%e5%85%b6%e4%bb%96"></a>
 其他
 </h3><p>什么？想要重新配置 p10k 的主题？简单，终端键入</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">p10k configure
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">p10k configure
 </span></span></code></pre></div><p>即可。</p>
 <h2 id="安装插件">
 <a class="header-anchor" href="#%e5%ae%89%e8%a3%85%e6%8f%92%e4%bb%b6"></a>
@@ -230,11 +230,11 @@ zsh-autosuggestions
      referrerpolicy="no-referrer" 
      loading="lazy" />
 安装如下，把插件克隆到<code>~/.oh-my-zsh/custom/plugins/</code>下：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-autosuggestions <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-autosuggestions --depth<span class="o">=</span><span class="m">1</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-autosuggestions <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-autosuggestions --depth<span class="o">=</span><span class="m">1</span>
 </span></span></code></pre></div><p>然后把插件加入<code>.zshrc</code>中，找到这一行：</p>
-<div class="highlight" filename=".zshrc"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>git<span class="o">)</span>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>git<span class="o">)</span>
 </span></span></code></pre></div><p>在<code>git</code>后面加上<code>zsh-autosuggestions</code>，如下（为了美观，也可以分行）：</p>
-<div class="highlight" filename=".zshrc"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
 </span></span><span class="line"><span class="cl">    git
 </span></span><span class="line"><span class="cl">    zsh-autosuggestions
 </span></span><span class="line"><span class="cl"><span class="o">)</span>
@@ -242,9 +242,9 @@ zsh-autosuggestions
 <a class="header-anchor" href="#zsh-syntax-highlighting"></a>
 zsh-syntax-highlighting
 </h3><p>这是一个语法校验高亮插件，帮助判断输入的命令是否正确。安装方式同上：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-syntax-highlighting.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-syntax-highlighting --depth<span class="o">=</span><span class="m">1</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl">git clone https://github.com/zsh-users/zsh-syntax-highlighting.git <span class="si">${</span><span class="nv">ZSH_CUSTOM</span><span class="k">:-</span><span class="p">~/.oh-my-zsh/custom</span><span class="si">}</span>/plugins/zsh-syntax-highlighting --depth<span class="o">=</span><span class="m">1</span>
 </span></span></code></pre></div><p>然后，修改<code>,zshrc</code>：</p>
-<div class="highlight" filename=".zshrc"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
+<div class="highlight" name=".zshrc"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="nv">plugins</span><span class="o">=(</span>
 </span></span><span class="line"><span class="cl">    git
 </span></span><span class="line"><span class="cl">    zsh-autosuggestions
 </span></span><span class="line"><span class="cl">    zsh-syntax-highlighting
@@ -253,7 +253,7 @@ zsh-syntax-highlighting
 <a class="header-anchor" href="#git"></a>
 git
 </h3><p>最后，附上 git 插件提供的别名（来源：<a href="https://www.cnblogs.com/tidus5/p/17201577.html">zsh 下oh-my-zsh git 插件的git 别名记录</a>）：</p>
-<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-sh" data-lang="sh"><span class="line"><span class="cl"><span class="c1">#</span>
+<div class="highlight"><pre tabindex="0" class="chroma"><code class="language-bash" data-lang="bash"><span class="line"><span class="cl"><span class="c1">#</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># Aliases</span>
 </span></span><span class="line"><span class="cl"><span class="c1"># (sorted alphabetically)</span>
 </span></span><span class="line"><span class="cl"><span class="c1">#</span>

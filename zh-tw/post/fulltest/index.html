@@ -76,7 +76,7 @@
   <meta property="article:author" content="Kuqilin" />
   <meta property="article:published_time" content="2026-01-25T14:45:32&#43;08:00" />
   <meta property="article:modified_time" content="2026-07-14T18:40:16&#43;08:00" /><meta property="article:tag" content="Markdown, LaTeX" /><meta name="twitter:card" content="summary" /><meta name="twitter:image" content="https://kuqilin.github.io/images/TeX.svg" />
-<link rel="shortcut icon" href="/favicon.ico"><link rel="stylesheet" href="/css/main.min.5ced63a670f89fcb8e6d7e3bfeffc780ee926111651ab7c8e9025769a824adb6.css" /><link
+<link rel="shortcut icon" href="/favicon.ico"><link rel="stylesheet" href="/css/main.min.4e487c85a4794ac23d27b6ebc6f713b833eb23a8cbdb283ebcf667a80c69e8ad.css" /><link
     rel="preload"
     as="style"
     href="https://npm.webcache.cn/photoswipe@5.4.4/dist/photoswipe.css"
@@ -329,7 +329,7 @@
           itemprop="url"
           target="_blank"
           aria-label="email"
-          rel="noopener nofollow noreferrer"
+          rel="noopener nofollow noreferrer me"
         ></a>
       </div><div class="icon-github sidebar-social-icon">
         <a
@@ -337,7 +337,7 @@
           itemprop="url"
           target="_blank"
           aria-label="github"
-          rel="noopener nofollow noreferrer"
+          rel="noopener nofollow noreferrer me"
         ></a>
       </div><div class="icon-twitter sidebar-social-icon">
         <a
@@ -345,7 +345,7 @@
           itemprop="url"
           target="_blank"
           aria-label="twitter"
-          rel="noopener nofollow noreferrer"
+          rel="noopener nofollow noreferrer me"
         ></a>
       </div></div></div><div class="sidebar-btn-wrapper" style="position:static">
             <div class="sidebar-toc-btn current"></div>
@@ -1336,7 +1336,7 @@ $$<h3 id="55-超长行内公式测试">
     aria-label="Article navigation"
     data-aos="fade-up"
   ><div class="article-nav-link-wrap left"><img
-              data-src="https://v2.xxapi.cn/api/randomAcgPic?type=pc&amp;return=302"
+              data-src="https://www.loliapi.com/acg/pc/"
               data-sizes="auto"
               alt="我去过的学校"
               class="lazyload"
@@ -1348,7 +1348,7 @@ $$<h3 id="55-超长行内公式测试">
         <div class="article-nav-caption">前一篇</div>
         <h3 class="article-nav-title">我去过的学校</h3>
       </div><div class="article-nav-link-wrap right"><img
-              data-src="https://www.loliapi.com/acg/pc/"
+              data-src="https://t.alcy.cc/moez"
               data-sizes="auto"
               alt="20260517"
               class="lazyload"
@@ -1563,7 +1563,7 @@ $$<h3 id="55-超长行内公式测试">
           itemprop="url"
           target="_blank"
           aria-label="email"
-          rel="noopener nofollow noreferrer"
+          rel="noopener nofollow noreferrer me"
         ></a>
       </div><div class="icon-github sidebar-social-icon">
         <a
@@ -1571,7 +1571,7 @@ $$<h3 id="55-超长行内公式测试">
           itemprop="url"
           target="_blank"
           aria-label="github"
-          rel="noopener nofollow noreferrer"
+          rel="noopener nofollow noreferrer me"
         ></a>
       </div><div class="icon-twitter sidebar-social-icon">
         <a
@@ -1579,7 +1579,7 @@ $$<h3 id="55-超长行内公式测试">
           itemprop="url"
           target="_blank"
           aria-label="twitter"
-          rel="noopener nofollow noreferrer"
+          rel="noopener nofollow noreferrer me"
         ></a>
       </div></div><div class="sidebar-menu"><div class="sidebar-menu-link-wrap">
       <a
@@ -1630,8 +1630,8 @@ $$<h3 id="55-超长行内公式测试">
     integrity="sha384-J08i8An/QeARD9ExYpvphB8BsyOj3Gh2TSh1aLINKO3L0cMSH2dN3E22zFoXEi0Q" crossorigin="anonymous"></script><script src="/js/main.js" integrity="" crossorigin="anonymous"  ></script><script src="/js/aos.js" integrity="" crossorigin="anonymous"  ></script><script>
     var aosInit = () => {
       AOS.init({
-        duration: 1000,
-        easing: "ease",
+        duration: 700,
+        easing: "ease-out-cubic",
         once: true,
         offset: 50,
       });
@@ -1675,13 +1675,7 @@ $$<h3 id="55-超长行内公式测试">
     
     data-pjax
     
-    integrity="sha384-o&#43;g/BxPwhi0C3RK7oQBxQuNimeafQ3GE/ST4iT2BxVI4Wzt60SH4pq9iXVYujjaS" crossorigin="anonymous"></script><script
-    src="https://npm.webcache.cn/dompurify@3.2.6/dist/purify.min.js"
-    
-    
-    data-pjax
-    
-    integrity="sha384-JEyTNhjM6R1ElGoJns4U2Ln4ofPcqzSsynQkmEc/KGy6336qAZl70tDLufbkla&#43;3" crossorigin="anonymous"></script><script data-pjax>
+    integrity="sha384-o&#43;g/BxPwhi0C3RK7oQBxQuNimeafQ3GE/ST4iT2BxVI4Wzt60SH4pq9iXVYujjaS" crossorigin="anonymous"></script><script data-pjax>
         if (window.mermaid) {
           
           const elementCode = '.mermaid'
@@ -1699,16 +1693,15 @@ $$<h3 id="55-超长行内公式测试">
             });
           };
           const saveOriginalData = () => processElements(el => {
-            if (!el.getAttribute('data-original-code')) {
-              el.setAttribute('data-original-code', el.innerHTML);
+            if (!el.__originalNodes) {
+              el.__originalNodes = Array.from(el.childNodes);
             }
           });
 
           const resetProcessed = () => processElements(el => {
-            const originalCode = el.getAttribute('data-original-code');
-            if (originalCode) {
+            if (el.__originalNodes) {
               el.removeAttribute('data-processed');
-              el.innerHTML = DOMPurify.sanitize(originalCode);
+              el.replaceChildren(...el.__originalNodes);
             }
           });
           const loadMermaid = async (theme) => {
