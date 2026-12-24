@@ -1319,6 +1319,14 @@ git
     <p class="alert-heading">
       Important
     </p>
+    <p><p>目前 Hugo 已经取消了 extended 版本</p></p>
+  </blockquote>
+
+
+  <blockquote class="alert-blockquote important">
+    <p class="alert-heading">
+      Important
+    </p>
     <p><p>建议先通读全文了解基本流程再进行</p></p>
   </blockquote>
 
